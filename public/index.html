@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="description" content="Escalas, repertório, louvores com link de vídeo e cifra, e eventos do Ministério de Louvor.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ministério de Louvor">
+<meta property="og:description" content="Escalas, repertório, louvores com link de vídeo e cifra, e eventos.">
+<title>Ministério de Louvor</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Avivamento">
+
+<script>
+try { var t = localStorage.getItem('louvor-tema'); if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#0F172A; --surface:#1E293B; --surface-2:#162032;
+  --borda:rgba(148,163,184,.18);
+  --texto:#F1F5F9; --suave:#94A3B8;
+  --laranja:#F97316; --acento:#F97316;
+  --topo-bg:rgba(15,23,42,.95);
+  --badge-bg:rgba(249,115,22,.18); --badge-fg:#FDBA74;
+  --tom-bg:rgba(245,158,11,.16); --tom-fg:#FBBF24;
+  --ouvir-bg:rgba(239,68,68,.16); --ouvir-fg:#FCA5A5;
+  --cifra-bg:rgba(245,158,11,.14); --cifra-fg:#FCD34D;
+  --jub-bg:rgba(249,115,22,.18); --jub-fg:#FDBA74;
+  --ado-bg:rgba(139,92,246,.22); --ado-fg:#C4B5FD;
+  --sombra:none;
+  color-scheme:dark;
+}
+[data-tema="claro"]{
+  --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9;
+  --borda:rgba(15,23,42,.10);
+  --texto:#0F172A; --suave:#5A6B82;
+  --acento:#C2410C;
+  --topo-bg:rgba(248,250,252,.95);
+  --badge-bg:rgba(249,115,22,.14); --badge-fg:#9A3412;
+  --tom-bg:rgba(37,99,235,.10); --tom-fg:#1D4ED8;
+  --ouvir-bg:rgba(239,68,68,.10); --ouvir-fg:#B91C1C;
+  --cifra-bg:rgba(245,158,11,.18); --cifra-fg:#92400E;
+  --jub-bg:rgba(249,115,22,.14); --jub-fg:#9A3412;
+  --ado-bg:rgba(124,58,237,.10); --ado-fg:#6D28D9;
+  --sombra:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+.ic{width:1em;height:1em;flex:none}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--topo-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--borda);padding-top:env(safe-area-inset-top,0px)}
+.topo-in{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.nomes{min-width:0;flex:1}
+.logo{margin:0;font-size:0;line-height:0}
+.logo img{display:block;height:44px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+.logo img:not([src]){visibility:hidden}
+.titulo{display:block;font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em}
+.sub{font-size:12.5px;color:var(--suave);margin-top:1px}
+.tema{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--borda);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.tema .ic{width:20px;height:20px}
+
+/* página */
+.pagina{max-width:720px;margin:0 auto;padding:22px 16px calc(104px + env(safe-area-inset-bottom,0px))}
+.pagina h2{margin:0 0 16px;font-size:24px;line-height:1.2;letter-spacing:-.02em}
+
+/* cartões */
+.card{background:var(--surface);border:1px solid var(--borda);border-radius:16px;box-shadow:var(--sombra);margin-bottom:14px;overflow:hidden}
+.card-topo{display:flex;align-items:center;gap:14px;padding:14px}
+.tile{flex:none;width:54px;height:58px;border-radius:12px;background:var(--surface-2);border:1px solid var(--borda);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tile b{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile span{margin-top:4px;font-size:12px;font-weight:600;color:var(--suave)}
+.tile.destaque{background:var(--laranja);border-color:transparent;color:#0F172A}
+.tile.destaque span{color:#0F172A}
+.card-info{flex:1;min-width:0}
+.card-info h3{margin:0;font-size:16.5px;line-height:1.25;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.meta{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:13.5px;color:var(--suave)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta .ic{width:14px;height:14px}
+.meta .badge{padding:2px 10px;border-radius:999px;background:var(--badge-bg);color:var(--badge-fg);font-size:12px;font-weight:700}
+.card-corpo{border-top:1px solid var(--borda);padding:4px 14px 6px}
+.nota{margin:10px 0;color:var(--suave);font-size:14px}
+.desc{margin:12px 0;font-size:14.5px}
+
+/* escala */
+.escala{margin:0}
+.escala div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--borda)}
+.escala div:first-child{border-top:0}
+.escala dt{color:var(--suave);font-size:14px}
+.escala dd{margin:0;font-weight:600}
+
+/* músicas */
+.musicas{list-style:none;margin:0;padding:0}
+.musica{padding:13px 0;border-top:1px solid var(--borda)}
+.musica:first-child{border-top:0}
+.musica-topo{display:flex;align-items:flex-start;gap:12px}
+.num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--surface-2);border:1px solid var(--borda);color:var(--suave);display:grid;place-items:center;font-size:13px;font-weight:700}
+.musica-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.musica-info strong{font-size:15.5px;line-height:1.3;font-weight:600}
+.musica-info span{font-size:13.5px;color:var(--suave)}
+.musica-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:1px}
+.musica-info .cat{padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.55}
+.musica-info .cat.jubilo{background:var(--jub-bg);color:var(--jub-fg)}
+.musica-info .cat.adoracao{background:var(--ado-bg);color:var(--ado-fg)}
+.tom{flex:none;padding:3px 10px;border-radius:8px;background:var(--tom-bg);color:var(--tom-fg);font-size:12.5px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 0 38px}
+.lib .links{margin-left:0}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:11px;font-size:14px;font-weight:600;text-decoration:none}
+.btn .ic{width:15px;height:15px}
+.btn.ouvir{background:var(--ouvir-bg);color:var(--ouvir-fg)}
+.btn.cifra{background:var(--cifra-bg);color:var(--cifra-fg)}
+
+/* busca (aba Louvores) */
+.busca{position:relative}
+.busca .ic{position:absolute;left:15px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--suave);pointer-events:none}
+.busca input{display:block;width:100%;height:48px;padding:0 14px 0 44px;border-radius:14px;border:1px solid var(--borda);background:var(--surface);color:var(--texto);font:inherit;font-size:16px;box-shadow:var(--sombra);-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--suave);opacity:1}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.fil{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--borda);background:var(--surface);color:var(--texto);font-size:14px;font-weight:600;cursor:pointer;box-shadow:var(--sombra)}
+.fil[aria-pressed="true"]{background:var(--laranja);border-color:transparent;color:#0F172A;box-shadow:none}
+.contagem{margin:8px 2px 14px;min-height:20px;font-size:13.5px;color:var(--suave)}
+.atualizado{margin:22px 2px 0;text-align:center;font-size:12.5px;color:var(--suave)}
+.atualizado:empty{display:none}
+.btn.tentar{margin-top:16px;background:var(--badge-bg);color:var(--badge-fg);border:0;cursor:pointer}
+
+/* vazio */
+.vazio{text-align:center;padding:44px 24px;color:var(--suave)}
+.vazio .ic{width:34px;height:34px;margin-bottom:10px}
+.vazio p{margin:0}
+
+/* menu inferior */
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--topo-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--borda);padding-bottom:env(safe-area-inset-bottom,0px)}
+.menu-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.menu button{position:relative;background:none;border:0;cursor:pointer;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 10px;font-size:12px;font-weight:600}
+.menu .ic{width:22px;height:22px}
+.menu button[aria-current="page"]{color:var(--acento)}
+.menu button[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:var(--laranja)}
+
+@media (hover:hover){.btn:hover{filter:brightness(1.12)}.tema:hover{background:var(--surface-2)}.fil:not([aria-pressed="true"]):hover{background:var(--surface-2)}}
+@media (min-width:720px){.pagina{padding-top:32px}.card-topo{padding:16px 18px}.card-corpo{padding:4px 18px 8px}.logo img{height:52px}}
+@media (max-width:360px){.escala div{grid-template-columns:84px 1fr}.card-topo{gap:12px}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-in">
+    <div class="nomes">
+      <h1 class="logo"><img id="logo" width="640" height="129" alt="Ministério de Louvor" decoding="async"><span class="titulo" id="nome" hidden>Ministério de Louvor</span></h1>
+      <div class="sub" id="igreja" hidden></div>
+    </div>
+    <button class="tema" id="tema" type="button" aria-label="Alternar tema"></button>
+  </div>
+</header>
+
+<main class="pagina">
+  <section id="aba-escalas" aria-labelledby="t-escalas">
+    <h2 id="t-escalas">Escalas</h2>
+    <div class="lista"></div>
+  </section>
+  <section id="aba-repertorio" aria-labelledby="t-repertorio" hidden>
+    <h2 id="t-repertorio">Repertório</h2>
+    <div class="lista"></div>
+  </section>
+  <section id="aba-louvores" aria-labelledby="t-louvores" hidden>
+    <h2 id="t-louvores">Louvores</h2>
+    <div class="busca" id="busca-area">
+      <input id="busca" type="search" placeholder="Buscar louvor ou artista" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar louvor ou artista">
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria" hidden>
+      <button type="button" class="fil" data-cat="" aria-pressed="true">Todos</button>
+      <button type="button" class="fil" data-cat="jubilo" aria-pressed="false">Júbilo</button>
+      <button type="button" class="fil" data-cat="adoracao" aria-pressed="false">Adoração</button>
+    </div>
+    <p class="contagem" id="contagem" aria-live="polite"></p>
+    <div class="lista"></div>
+  </section>
+  <section id="aba-eventos" aria-labelledby="t-eventos" hidden>
+    <h2 id="t-eventos">Eventos</h2>
+    <div class="lista"></div>
+  </section>
+  <p class="atualizado" id="atualizado" role="status"></p>
+  <noscript><p class="nota">Ative o JavaScript do navegador para ver o conteúdo do site.</p></noscript>
+</main>
+
+<nav class="menu" aria-label="Seções do site">
+  <div class="menu-in">
+    <button type="button" data-aba="escalas" data-icone="users"><span>Escalas</span></button>
+    <button type="button" data-aba="repertorio" data-icone="listmusic"><span>Repertório</span></button>
+    <button type="button" data-aba="louvores" data-icone="music"><span>Louvores</span></button>
+    <button type="button" data-aba="eventos" data-icone="calendar"><span>Eventos</span></button>
+  </div>
+</nav>
+
+<script>
+(() => {
+  'use strict';
+
+  // os dados vêm do arquivo dados.json (quem edita é o painel admin.html)
+  let SITE = {}, LOUVORES = [], CULTOS = [], EVENTOS = [];
+
+  /* ---------- ícones (traço simples, estilo Lucide) ---------- */
+  const P = {
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    play: '<polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/>',
+    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    listmusic: '<path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
+  };
+  const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+  /* ---------- utilitários ---------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const MAPA = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => MAPA[c]);
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+  // aceita o link com ou sem "https://"; o que não parece um endereço é descartado
+  function link(u) {
+    u = String(u ?? '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    try { const x = new URL(u); return x.hostname.includes('.') ? x.href : ''; } catch (e) { return ''; }
+  }
+
+  // aceita "27/12/2026" ou "2026-12-27"
+  function lerData(s) {
+    s = String(s ?? '').trim();
+    let m, d, mes, a;
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) { a = +m[1]; mes = +m[2]; d = +m[3]; }
+    else if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) { d = +m[1]; mes = +m[2]; a = +m[3]; }
+    else return null;
+    const dt = new Date(a, mes - 1, d);
+    return dt.getFullYear() === a && dt.getMonth() === mes - 1 && dt.getDate() === d ? dt : null;
+  }
+
+  function minutos(h) {
+    const m = String(h ?? '').match(/(\d{1,2})\s*(?:h|:)\s*(\d{2})?/i);
+    return m ? (+m[1]) * 60 + (+m[2] || 0) : 0;
+  }
+
+  // o painel guarda a hora como "19:00"; aqui vira "19h00" (texto livre fica como está)
+  const horaTxt = (h) => String(h ?? '').trim().replace(/^(\d{1,2}):(\d{2})$/, '$1h$2');
+
+  // só o que ainda vai acontecer (hoje conta), em ordem de data e hora
+  function proximos(lista, nome) {
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    return (Array.isArray(lista) ? lista : [])
+      .map((x) => {
+        const d = lerData(x && x.data);
+        if (!d) { console.warn(`[${nome}] data inválida:`, x); return null; }
+        return { d, x };
+      })
+      .filter((o) => o && o.d >= hoje)
+      .sort((a, b) => a.d - b.d || minutos(a.x.hora) - minutos(b.x.hora));
+  }
+
+  const fmt = (d, o) => d.toLocaleDateString('pt-BR', o);
+  const dataLonga = (d) => cap(fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }));
+  const mesCurto = (d) => fmt(d, { month: 'short' }).replace('.', '');
+
+  /* ---------- peças da tela ---------- */
+  const tile = (d, destaque) =>
+    `<div class="tile${destaque ? ' destaque' : ''}" aria-hidden="true"><b>${d.getDate()}</b><span>${esc(mesCurto(d))}</span></div>`;
+
+  function card(o, i, titulo, partes, corpo) {
+    const meta = (i === 0 ? ['<span class="badge">Próximo</span>'] : []).concat(partes).filter(Boolean).join('');
+    return `<article class="card">
+      <div class="card-topo">
+        ${tile(o.d, i === 0)}
+        <div class="card-info">
+          <h3>${esc(titulo)}</h3>
+          ${meta ? `<p class="meta">${meta}</p>` : ''}
+        </div>
+      </div>
+      ${corpo ? `<div class="card-corpo">${corpo}</div>` : ''}
+    </article>`;
+  }
+
+  const metaCulto = (x) => [
+    x.hora ? `<span>${ic('clock')}${esc(horaTxt(x.hora))}</span>` : '',
+    x.titulo ? `<span>${esc(x.titulo)}</span>` : ''
+  ];
+
+  const corpoEscala = (x) => Array.isArray(x.escala) && x.escala.length
+    ? `<dl class="escala">${x.escala.map((p) => `<div><dt>${esc(p.funcao)}</dt><dd>${esc(p.nome)}</dd></div>`).join('')}</dl>`
+    : '<p class="nota">A escala deste dia ainda não foi definida.</p>';
+
+  const botao = (tipo, href, rotulo, icone) => href
+    ? `<a class="btn ${tipo}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${ic(icone)}${rotulo}</a>`
+    : '';
+
+  // categoria do louvor: aceita "jubilo", "Júbilo", "ADORAÇÃO"... e devolve 'jubilo', 'adoracao' ou ''
+  const NOME_CAT = { jubilo: 'Júbilo', adoracao: 'Adoração' };
+  const classe = (v) => {
+    const k = String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    return k === 'jubilo' ? 'jubilo' : k === 'adoracao' ? 'adoracao' : '';
+  };
+
+  // uma linha de louvor (usada no repertório do culto e na lista geral)
+  const linhaMusica = (m, num) => {
+    const botoes = botao('ouvir', link(m.video), 'Ouvir', 'play') + botao('cifra', link(m.cifra), 'Cifra', 'file');
+    const c = classe(m.categoria);
+    const sub = m.artista || c
+      ? `<div class="musica-sub">${m.artista ? `<span class="art">${esc(m.artista)}</span>` : ''}${c ? `<span class="cat ${c}">${NOME_CAT[c]}</span>` : ''}</div>`
+      : '';
+    return `<li class="musica">
+        <div class="musica-topo">
+          ${num}
+          <div class="musica-info"><strong>${esc(m.nome)}</strong>${sub}</div>
+          ${m.tom ? `<span class="tom">Tom ${esc(m.tom)}</span>` : ''}
+        </div>
+        ${botoes ? `<div class="links">${botoes}</div>` : ''}
+      </li>`;
+  };
+
+  /* ---------- lista geral de louvores ---------- */
+  // compara nomes sem ligar para maiúscula, acento ou espaço sobrando
+  const sem = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  let LIB = [];
+  let CAT = '';                      // filtro da aba Louvores: '' (todos), 'jubilo' ou 'adoracao'
+  const BIB = new Map();
+  function prepararLouvores() {
+    BIB.clear();
+    let bruto = [];
+    try { bruto = Array.isArray(LOUVORES) ? LOUVORES : []; } catch (e) {}
+    LIB = bruto
+      .filter((l) => l && typeof l === 'object' && sem(l.nome))
+      .sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'pt-BR', { sensitivity: 'base' }));
+    LIB.forEach((l) => {
+      const k = sem(l.nome);
+      if (BIB.has(k)) console.warn('[LOUVORES] nome repetido (vale o primeiro):', l.nome);
+      else BIB.set(k, l);
+    });
+  }
+
+  // junta o que está escrito no culto com o cadastro da lista LOUVORES
+  function resolver(m) {
+    const base = typeof m === 'string' ? { nome: m } : m;
+    if (!base || typeof base !== 'object' || !sem(base.nome)) return null;
+    const cad = BIB.get(sem(base.nome));
+    if (!cad && typeof m === 'string') console.warn('[CULTOS] louvor não encontrado na lista LOUVORES (confira o nome):', m);
+    const r = Object.assign({}, cad);
+    Object.keys(base).forEach((k) => { if (String(base[k] ?? '').trim()) r[k] = base[k]; });
+    if (cad) r.nome = cad.nome;
+    return r;
+  }
+
+  const corpoMusicas = (x) => {
+    const lista = Array.isArray(x.musicas) ? x.musicas.map((m) => resolver(m)).filter(Boolean) : [];
+    if (!lista.length) return '<p class="nota">O repertório deste dia ainda não foi definido.</p>';
+    return `<ol class="musicas">${lista.map((m, n) => linhaMusica(m, `<span class="num">${n + 1}</span>`)).join('')}</ol>`;
+  };
+
+  const cardEvento = (o, i) => card(o, i, o.x.titulo || 'Evento', [
+    `<span>${ic('calendar')}${esc(dataLonga(o.d))}</span>`,
+    o.x.hora ? `<span>${ic('clock')}${esc(horaTxt(o.x.hora))}</span>` : '',
+    o.x.local ? `<span>${ic('pin')}${esc(o.x.local)}</span>` : ''
+  ], o.x.descricao ? `<p class="desc">${esc(o.x.descricao)}</p>` : '');
+
+  const vazio = (txt) => `<div class="vazio">${ic('calendar')}<p>${esc(txt)}</p></div>`;
+
+  function renderLouvores() {
+    const q = sem($('#busca').value);
+    const temCat = LIB.some((l) => classe(l.categoria));      // os botões só aparecem depois que algum louvor ganha categoria
+    if (!temCat) CAT = '';
+    const base = CAT ? LIB.filter((l) => classe(l.categoria) === CAT) : LIB;
+    const achados = q ? base.filter((l) => sem(l.nome).includes(q) || sem(l.artista).includes(q)) : base;
+    const palavra = LIB.length === 1 ? 'louvor' : 'louvores';
+    $('#busca-area').hidden = !LIB.length;
+    $('#filtros').hidden = !LIB.length || !temCat;
+    $$('#filtros [data-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === CAT)));
+    $('#contagem').textContent = !LIB.length ? '' : (q || CAT) ? `${achados.length} de ${LIB.length} ${palavra}` : `${LIB.length} ${palavra}`;
+    $('#aba-louvores .lista').innerHTML = !LIB.length
+      ? vazio('Quando os louvores forem cadastrados, eles aparecem aqui.')
+      : achados.length
+        ? `<article class="card"><div class="card-corpo"><ul class="musicas lib">${achados.map((l) => linhaMusica(l, '')).join('')}</ul></div></article>`
+        : vazio('Nenhum louvor encontrado.');
+  }
+
+  function render() {
+    prepararLouvores();
+    const cultos = proximos(CULTOS, 'CULTOS');
+    const eventos = proximos(EVENTOS, 'EVENTOS');
+    $('#aba-escalas .lista').innerHTML = cultos.length
+      ? cultos.map((o, i) => card(o, i, dataLonga(o.d), metaCulto(o.x), corpoEscala(o.x))).join('')
+      : vazio('Quando a escala for divulgada, ela aparece aqui.');
+    $('#aba-repertorio .lista').innerHTML = cultos.length
+      ? cultos.map((o, i) => card(o, i, dataLonga(o.d), metaCulto(o.x), corpoMusicas(o.x))).join('')
+      : vazio('Quando o repertório for divulgado, ele aparece aqui.');
+    renderLouvores();
+    $('#aba-eventos .lista').innerHTML = eventos.length
+      ? eventos.map(cardEvento).join('')
+      : vazio('Nenhum evento marcado por enquanto.');
+  }
+
+  /* ---------- abas ---------- */
+  const ABAS = ['escalas', 'repertorio', 'louvores', 'eventos'];
+  function abrir(aba, mudarEndereco = true) {
+    if (aba === 'musicas') aba = 'repertorio';        // o endereço antigo (#musicas) continua funcionando
+    if (!ABAS.includes(aba)) aba = ABAS[0];
+    /* os ids das seções são "aba-…" de propósito: assim o navegador não rola a página sozinho quando o link termina em #musicas */
+    ABAS.forEach((a) => { $('#aba-' + a).hidden = a !== aba; });
+    $$('.menu button').forEach((b) => b.setAttribute('aria-current', b.dataset.aba === aba ? 'page' : 'false'));
+    if (mudarEndereco) { try { history.replaceState(null, '', '#' + aba); } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- tema claro / escuro ---------- */
+  const raiz = document.documentElement;
+  const btnTema = $('#tema');
+  // a logo tem uma versão para cada tema (texto preto no claro, texto branco no escuro)
+  const LOGOS = { claro: 'img/logo-claro.png', escuro: 'img/logo-escuro.png' };
+  const imgLogo = $('#logo');
+  // se a logo não carregar (pasta img ausente), o topo mostra o nome em texto
+  imgLogo.addEventListener('load', () => { imgLogo.hidden = false; $('#nome').hidden = true; });
+  imgLogo.addEventListener('error', () => { imgLogo.hidden = true; $('#nome').hidden = false; });
+  function aplicarTema(t, salvar) {
+    raiz.dataset.tema = t;
+    if (imgLogo.getAttribute('src') !== LOGOS[t]) imgLogo.src = LOGOS[t];
+    $('meta[name="theme-color"]').setAttribute('content', t === 'claro' ? '#F8FAFC' : '#0F172A');
+    btnTema.innerHTML = ic(t === 'claro' ? 'moon' : 'sun');
+    btnTema.setAttribute('aria-label', t === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro');
+    if (salvar) { try { localStorage.setItem('louvor-tema', t); } catch (e) {} }
+  }
+  btnTema.addEventListener('click', () => aplicarTema(raiz.dataset.tema === 'claro' ? 'escuro' : 'claro', true));
+  aplicarTema(raiz.dataset.tema === 'claro' ? 'claro' : 'escuro');
+
+  /* ---------- início ---------- */
+  $$('.menu button').forEach((b) => {
+    b.insertAdjacentHTML('afterbegin', ic(b.dataset.icone));
+    b.addEventListener('click', () => abrir(b.dataset.aba));
+  });
+  $('#busca-area').insertAdjacentHTML('afterbegin', ic('search'));
+  $('#busca').addEventListener('input', () => renderLouvores());
+  $('#filtros').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cat]');
+    if (!b) return;
+    CAT = b.dataset.cat;
+    renderLouvores();
+  });
+  window.addEventListener('hashchange', () => abrir(location.hash.slice(1), false));
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-tentar]')) carregar(); });
+  abrir(location.hash.slice(1), false);
+
+  /* ---------- dados (arquivo dados.json) ---------- */
+  const CACHE = 'louvor-dados';     // última versão que carregou bem, guardada neste aparelho
+  const TELAS = ['#aba-escalas', '#aba-repertorio', '#aba-louvores', '#aba-eventos'];
+  const poeEm = (html) => TELAS.forEach((t) => { $(t + ' .lista').innerHTML = html; });
+
+  function dataHora(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    const p = (n) => String(n).padStart(2, '0');
+    return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} às ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+
+  function iniciar(dados, aviso) {
+    SITE = dados.site && typeof dados.site === 'object' ? dados.site : {};
+    LOUVORES = Array.isArray(dados.louvores) ? dados.louvores : [];
+    CULTOS = Array.isArray(dados.cultos) ? dados.cultos : [];
+    EVENTOS = Array.isArray(dados.eventos) ? dados.eventos : [];
+    const nome = String(SITE.nome || '').trim() || 'Ministério de Louvor';
+    const igreja = String(SITE.igreja || '').trim();
+    document.title = nome;
+    $('#nome').textContent = nome;
+    imgLogo.alt = nome;
+    $('#igreja').textContent = igreja;
+    $('#igreja').hidden = !igreja;
+    $('#busca').value = '';
+    CAT = '';
+    render();
+    const quando = dados.atualizadoEm ? dataHora(dados.atualizadoEm) : '';
+    $('#atualizado').textContent = aviso || (quando ? 'Atualizado em ' + quando : '');
+  }
+
+  function mostrarErro() {
+    const local = location.protocol === 'file:';
+    const msg = local
+      ? 'Este site lê os dados do arquivo dados.json, então precisa ser aberto por um endereço (http). No computador, rode "python3 -m http.server" dentro da pasta e abra localhost:8000.'
+      : 'Não foi possível carregar os dados do site. Confira a internet e tente de novo.';
+    $('#busca-area').hidden = true;
+    $('#filtros').hidden = true;
+    $('#contagem').textContent = '';
+    poeEm(`<div class="vazio">${ic('calendar')}<p>${esc(msg)}</p><button type="button" class="btn tentar" data-tentar>Tentar de novo</button></div>`);
+  }
+
+  async function carregar() {
+    $('#atualizado').textContent = '';
+    $('#busca-area').hidden = true;
+    $('#filtros').hidden = true;
+    $('#contagem').textContent = '';
+    poeEm(vazio('Carregando...'));
+    let dados = null, aviso = '';
+    try {
+      const r = await fetch('dados.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      dados = await r.json();
+      if (!dados || typeof dados !== 'object') throw new Error('formato');
+      try { localStorage.setItem(CACHE, JSON.stringify(dados)); } catch (e) {}
+    } catch (e) {
+      dados = null;
+      try { dados = JSON.parse(localStorage.getItem(CACHE) || 'null'); } catch (e2) {}
+      if (dados && typeof dados === 'object') aviso = 'Não foi possível atualizar. Mostrando a última versão salva neste aparelho.';
+      else dados = null;
+    }
+    if (!dados) { mostrarErro(); return; }
+    iniciar(dados, aviso);
+  }
+
+  carregar();
+})();
+</script>
+</body>
+</html>

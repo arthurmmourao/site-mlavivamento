@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do Ministério de Louvor</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Painel Avivamento">
+<script>
+try { var t = localStorage.getItem('louvor-tema'); if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#0F172A; --surface:#1E293B; --surface-2:#162032; --campo:#0F172A;
+  --borda:rgba(148,163,184,.18); --borda-forte:rgba(148,163,184,.38);
+  --texto:#F1F5F9; --suave:#94A3B8;
+  --laranja:#F97316; --acento:#F97316;
+  --topo-bg:rgba(15,23,42,.95);
+  --badge-bg:rgba(249,115,22,.18); --badge-fg:#FDBA74;
+  --tom-bg:rgba(245,158,11,.16); --tom-fg:#FBBF24;
+  --ouvir-bg:rgba(239,68,68,.16); --ouvir-fg:#FCA5A5;
+  --ok-bg:rgba(34,197,94,.16); --ok-fg:#86EFAC;
+  --aviso-bg:rgba(245,158,11,.16); --aviso-fg:#FCD34D;
+  --perigo:#F87171;
+  --sombra:none;
+  color-scheme:dark;
+}
+[data-tema="claro"]{
+  --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --campo:#F8FAFC;
+  --borda:rgba(15,23,42,.10); --borda-forte:rgba(15,23,42,.24);
+  --texto:#0F172A; --suave:#5A6B82;
+  --acento:#C2410C;
+  --topo-bg:rgba(248,250,252,.95);
+  --badge-bg:rgba(249,115,22,.14); --badge-fg:#9A3412;
+  --tom-bg:rgba(37,99,235,.10); --tom-fg:#1D4ED8;
+  --ouvir-bg:rgba(239,68,68,.10); --ouvir-fg:#B91C1C;
+  --ok-bg:rgba(22,163,74,.12); --ok-fg:#166534;
+  --aviso-bg:rgba(245,158,11,.18); --aviso-fg:#92400E;
+  --perigo:#B91C1C;
+  --sombra:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+.ic{width:1em;height:1em;flex:none}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--topo-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--borda);padding-top:env(safe-area-inset-top,0px)}
+.topo-in{max-width:720px;margin:0 auto;padding:10px 16px 8px;display:flex;align-items:center;gap:10px}
+.chama{flex:none;display:block;width:27px;height:36px}
+.nomes{min-width:0;flex:1}
+.titulo{font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em}
+.sub{font-size:12.5px;color:var(--suave);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--borda);background:var(--surface);color:var(--texto);display:grid;place-items:center;text-decoration:none;padding:0}
+.ib .ic{width:19px;height:19px}
+.ib:disabled{opacity:.35;cursor:default}
+.ib.perigo{color:var(--perigo)}
+.barra{max-width:720px;margin:0 auto;padding:0 16px 10px;display:flex;align-items:center;gap:12px}
+.estado{flex:1;min-width:0;font-size:13.5px;color:var(--suave);display:flex;align-items:center;gap:8px}
+.estado::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok-fg)}
+.estado.sujo{color:var(--texto);font-weight:600}
+.estado.sujo::before{background:var(--laranja)}
+
+/* botões */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.b .ic{width:18px;height:18px}
+.b:disabled{opacity:.5;cursor:default}
+.b.peq{min-height:40px;padding:0 14px;font-size:14px}
+.btn-p{background:var(--laranja);color:#0F172A;font-weight:700}
+.btn-s{background:var(--surface-2);color:var(--texto);border-color:var(--borda-forte)}
+.btn-d{background:transparent;color:var(--perigo);border-color:var(--perigo)}
+
+/* página */
+.pagina{max-width:720px;margin:0 auto;padding:18px 16px calc(104px + env(safe-area-inset-bottom,0px))}
+.sec-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.sec-topo h2{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.sub-h{margin:22px 0 10px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--suave)}
+.dica{margin:6px 0 0;font-size:13px;color:var(--suave)}
+
+/* itens da lista */
+.item{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--borda);border-radius:16px;box-shadow:var(--sombra);margin-bottom:10px;padding:10px 10px 10px 12px}
+.item-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:4px 0;text-align:left;color:inherit}
+.item-info{min-width:0;flex:1;display:block}
+.item-info .nm{display:block;font-size:16px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.item-info .sb{display:block;margin-top:2px;font-size:13.5px;color:var(--suave)}
+.item-acoes{display:flex;gap:6px;flex:none}
+.item-acoes .ib{width:38px;height:38px}
+.tile{flex:none;width:52px;height:56px;border-radius:12px;background:var(--surface-2);border:1px solid var(--borda);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tile b{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.tile span{margin-top:4px;font-size:12px;font-weight:600;color:var(--suave)}
+.tile.destaque{background:var(--laranja);border-color:transparent;color:#0F172A}
+.tile.destaque span{color:#0F172A}
+.nw{white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--surface-2);color:var(--suave);border:1px solid var(--borda)}
+.chip.tom{background:var(--tom-bg);color:var(--tom-fg);border-color:transparent}
+.chip.aviso{background:var(--aviso-bg);color:var(--aviso-fg);border-color:transparent}
+details.ant{margin-top:18px}
+details.ant>summary{cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--suave);padding:8px 0;margin-bottom:6px}
+.vazio{text-align:center;padding:40px 24px;color:var(--suave)}
+.vazio .ic{width:34px;height:34px;margin-bottom:10px}
+.vazio p{margin:0}
+
+/* categoria: júbilo / adoração */
+.item.item-l{flex-wrap:wrap;row-gap:8px}
+.cat-rapida{flex:0 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cat-b{min-height:40px;padding:0 10px;border-radius:11px;border:1px solid var(--borda-forte);background:transparent;color:var(--suave);font-size:14px;font-weight:600}
+.cat-b[aria-pressed="true"]{border-color:transparent;background:var(--laranja);color:#0F172A}
+.cat-b.adoracao[aria-pressed="true"]{background:#7C3AED;color:#fff}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.fil{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--borda-forte);background:var(--surface);color:var(--texto);font-size:13.5px;font-weight:600}
+.fil .n{font-size:12px;font-weight:700;color:var(--suave);font-variant-numeric:tabular-nums}
+.fil[aria-pressed="true"]{background:var(--laranja);border-color:transparent;color:#0F172A}
+.fil[aria-pressed="true"] .n{color:#0F172A}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--surface-2);border:1px solid var(--borda)}
+.seg label{position:relative;display:block;min-width:0}
+.campo .seg input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:10px;opacity:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 4px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--suave);text-align:center}
+.seg input:checked+span{background:var(--surface);color:var(--texto);box-shadow:0 0 0 1px var(--borda-forte)}
+.seg input[value="jubilo"]:checked+span{background:var(--laranja);color:#0F172A;box-shadow:none}
+.seg input[value="adoracao"]:checked+span{background:#7C3AED;color:#fff;box-shadow:none}
+.seg input:focus-visible+span{outline:2px solid var(--laranja);outline-offset:2px}
+.resumo-rep{margin:-4px 0 12px}
+
+/* busca */
+.busca{position:relative}
+.busca .ic{position:absolute;left:15px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--suave);pointer-events:none}
+.busca input{display:block;width:100%;height:48px;padding:0 14px 0 44px;border-radius:14px;border:1px solid var(--borda);background:var(--surface);color:var(--texto);font-size:16px;box-shadow:var(--sombra);-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--suave);opacity:1}
+.contagem{margin:8px 2px 14px;min-height:20px;font-size:13.5px;color:var(--suave)}
+
+/* formulários */
+.campo{display:block;margin:0 0 14px}
+.campo>span{display:block;margin:0 0 6px;font-size:13.5px;font-weight:600;color:var(--suave)}
+.in,.campo input,.campo select,.campo textarea{display:block;width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--borda-forte);background:var(--campo);color:var(--texto);font-size:16px}
+.campo textarea{min-height:96px;resize:vertical}
+.in::placeholder,.campo input::placeholder,.campo textarea::placeholder{color:var(--suave);opacity:.75}
+.linha2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.linha2>*{min-width:0}
+.mt{margin-top:16px}
+.erro{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--ouvir-bg);color:var(--ouvir-fg);font-size:14.5px;font-weight:600}
+.acoes-linha{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pessoa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 40px;gap:8px;align-items:center;margin-bottom:8px}
+.pessoa .in{min-height:44px;padding:8px 10px}
+.pessoa .ib{width:40px;height:44px}
+.rep-l{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.rep{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px;border:1px solid var(--borda);border-radius:12px;background:var(--campo)}
+.num{width:26px;height:26px;border-radius:8px;background:var(--surface-2);border:1px solid var(--borda);color:var(--suave);display:grid;place-items:center;font-size:13px;font-weight:700}
+.rep-info{min-width:0}
+.rep-info strong{display:block;font-size:15px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.rep-info small{display:block;font-size:13px;color:var(--suave)}
+.rep-info small.alerta{color:var(--aviso-fg)}
+.rep-info .in{margin-top:8px;min-height:38px;padding:6px 10px;font-size:14px}
+.rep-acoes{display:flex;gap:4px}
+.rep-acoes .ib{width:34px;height:34px;border-radius:10px}
+.rep-acoes .ib .ic{width:16px;height:16px}
+
+/* ajustes */
+.painel{background:var(--surface);border:1px solid var(--borda);border-radius:16px;box-shadow:var(--sombra);padding:16px;margin-bottom:14px}
+.painel h3{margin:0 0 4px;font-size:17px}
+.painel>.dica:first-of-type{margin:0 0 14px}
+.st{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:14.5px;line-height:1.45}
+.st.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.st.ruim{background:var(--ouvir-bg);color:var(--ouvir-fg)}
+.botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+details.ajuda{margin-top:16px;border-top:1px solid var(--borda);padding-top:12px}
+details.ajuda summary{cursor:pointer;font-weight:600}
+details.ajuda ol{margin:10px 0 0;padding-left:20px}
+details.ajuda li{margin:7px 0;font-size:14.5px}
+details.ajuda a{color:var(--acento)}
+
+/* diálogo */
+dialog{padding:0;border:0;color:var(--texto);background:var(--surface);width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;inset:0}
+dialog::backdrop{background:rgba(2,6,23,.65)}
+.dlg{display:flex;flex-direction:column;height:100%}
+.dlg-topo{flex:none;display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--borda)}
+.dlg-topo h2{flex:1;margin:0;font-size:19px;letter-spacing:-.01em}
+.dlg-corpo{flex:1;min-height:0;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.dlg-pe{flex:none;display:flex;gap:10px;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--borda);background:var(--surface)}
+.dlg-pe .b{flex:1}
+.dlg-pe .b.btn-p{flex:2}
+@media (min-width:640px){
+  dialog{width:min(600px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 48px);margin:auto;border-radius:18px;border:1px solid var(--borda);box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden}
+  .dlg{height:auto;max-height:calc(100dvh - 48px)}
+}
+
+/* aviso */
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;width:max-content;max-width:min(92vw,520px);padding:12px 16px;border-radius:14px;background:var(--surface);color:var(--texto);border:1px solid var(--borda-forte);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14.5px;line-height:1.4}
+.toast.ruim{border-color:var(--perigo)}
+
+/* menu inferior */
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--topo-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--borda);padding-bottom:env(safe-area-inset-bottom,0px)}
+.menu-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.menu button{position:relative;background:none;border:0;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 10px;font-size:12px;font-weight:600}
+.menu .ic{width:22px;height:22px}
+.menu button[aria-current="page"]{color:var(--acento)}
+.menu button[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:var(--laranja)}
+
+@media (hover:hover){.item-main:hover .nm{text-decoration:underline}.b:hover,.ib:hover{filter:brightness(1.12)}}
+@media (max-width:360px){.sec-topo h2{font-size:22px}.pessoa{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 38px}}
+@media (max-width:340px){.linha2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-in">
+    <img class="chama" src="img/chama.png" alt="" width="27" height="36">
+    <div class="nomes">
+      <div class="titulo">Painel</div>
+      <div class="sub" id="subtitulo">Ministério de Louvor</div>
+    </div>
+    <a class="ib" id="ver-site" href="index.html" target="_blank" rel="noopener" aria-label="Abrir o site da equipe" title="Abrir o site da equipe"></a>
+    <button class="ib" id="tema" type="button" aria-label="Alternar tema"></button>
+  </div>
+  <div class="barra">
+    <span class="estado" id="estado" role="status"></span>
+    <button class="b btn-p peq" id="publicar" type="button"></button>
+  </div>
+</header>
+
+<main class="pagina" id="pagina"><div class="vazio"><p>Carregando...</p></div></main>
+
+<nav class="menu" aria-label="Seções do painel">
+  <div class="menu-in">
+    <button type="button" data-aba="cultos" data-icone="users"><span>Cultos</span></button>
+    <button type="button" data-aba="louvores" data-icone="music"><span>Louvores</span></button>
+    <button type="button" data-aba="eventos" data-icone="calendar"><span>Eventos</span></button>
+    <button type="button" data-aba="ajustes" data-icone="settings"><span>Ajustes</span></button>
+  </div>
+</nav>
+
+<dialog id="dlg" aria-labelledby="dlg-titulo"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="arquivo" accept=".json,application/json" hidden>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- ícones (traço simples, estilo Lucide) ---------- */
+  const P = {
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+    copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    up: '<path d="m18 15-6-6-6 6"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    upload: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/>',
+    external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+    fileup: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+  };
+  const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+  /* ---------- utilitários ---------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const MAPA = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => MAPA[c]);
+  const txt = (v) => String(v ?? '');
+  const pad = (n) => String(n).padStart(2, '0');
+  const novoId = () => Math.random().toString(36).slice(2, 9);
+  const sem = (t) => txt(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const clonar = (o) => JSON.parse(JSON.stringify(o));
+
+  // categoria dos louvores; no arquivo fica "jubilo" ou "adoracao" (sem categoria = campo ausente)
+  const CATS = [{ id: 'jubilo', nome: 'Júbilo' }, { id: 'adoracao', nome: 'Adoração' }];
+  const normCat = (v) => { const k = sem(v); return k === 'jubilo' ? 'jubilo' : k === 'adoracao' ? 'adoracao' : ''; };
+  const nomeCat = (id) => (CATS.find((c) => c.id === id) || {}).nome || '';
+  // filtros da lista de louvores (a contagem de cada um aparece no chip)
+  const FILTROS = [
+    { id: '', rotulo: 'Todos', ok: () => true },
+    { id: 'jubilo', rotulo: 'Júbilo', ok: (l) => l.categoria === 'jubilo' },
+    { id: 'adoracao', rotulo: 'Adoração', ok: (l) => l.categoria === 'adoracao' },
+    { id: 'sem-cat', rotulo: 'Sem categoria', ok: (l) => !l.categoria },
+    { id: 'sem-video', rotulo: 'Sem vídeo', ok: (l) => !link(l.video) },
+    { id: 'sem-cifra', rotulo: 'Sem cifra', ok: (l) => !link(l.cifra) }
+  ];
+  const VAZIO_FILTRO = {
+    'sem-cat': 'Todos os louvores já têm categoria.',
+    'sem-video': 'Todos os louvores têm link de vídeo.',
+    'sem-cifra': 'Todos os louvores têm link de cifra.'
+  };
+
+  // aceita o link com ou sem "https://"; devolve '' se não parecer um endereço
+  function link(u) {
+    u = txt(u).trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    try {
+      const url = new URL(u);
+      return /\./.test(url.hostname) ? url.href : '';
+    } catch (e) { return ''; }
+  }
+
+  function lerData(s) {
+    s = txt(s).trim();
+    let m, d, mes, a;
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) { a = +m[1]; mes = +m[2]; d = +m[3]; }
+    else if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) { d = +m[1]; mes = +m[2]; a = +m[3]; }
+    else return null;
+    const dt = new Date(a, mes - 1, d);
+    return dt.getFullYear() === a && dt.getMonth() === mes - 1 && dt.getDate() === d ? dt : null;
+  }
+  const isoData = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const dataIso = (s) => { const d = lerData(s); return d ? isoData(d) : ''; };
+  function horaInput(h) {                       // "19h00", "19h", "19:00" -> "19:00"
+    const m = txt(h).match(/^\s*(\d{1,2})\s*(?:h|:)\s*(\d{2})?\s*$/i);
+    if (!m) return '';
+    const hh = +m[1], mm = +(m[2] || 0);
+    return hh < 24 && mm < 60 ? `${pad(hh)}:${pad(mm)}` : '';
+  }
+  const horaTxt = (h) => txt(h).trim().replace(/^(\d{1,2}):(\d{2})$/, '$1h$2');
+  const minutos = (h) => { const m = txt(h).match(/(\d{1,2})\s*(?:h|:)\s*(\d{2})?/i); return m ? (+m[1]) * 60 + (+m[2] || 0) : 0; };
+  const hoje0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const fmt = (d, o) => d.toLocaleDateString('pt-BR', o);
+  const diaCurto = (d) => fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+  const mesCurto = (d) => fmt(d, { month: 'short' }).replace('.', '');
+  function proximoDomingo() {
+    const d = hoje0();
+    d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
+    return isoData(d);
+  }
+  const porNome = (a, b) => txt(a.nome).localeCompare(txt(b.nome), 'pt-BR', { sensitivity: 'base' });
+  const porData = (a, b) => {
+    const da = lerData(a.data), db = lerData(b.data);
+    return (da ? da.getTime() : 0) - (db ? db.getTime() : 0) || minutos(a.hora) - minutos(b.hora);
+  };
+
+  /* ---------- estado ---------- */
+  const K_CFG = 'louvor-admin-cfg', K_RASC = 'louvor-admin-rascunho';
+  const API = 'https://api.github.com';
+  const FUNCOES = ['Ministro', 'Backing', 'Voz', 'Teclado', 'Violão', 'Guitarra', 'Baixo', 'Bateria', 'Som', 'Projeção', 'Transmissão'];
+  const PADRAO = ['Ministro', 'Backing', 'Teclado', 'Violão', 'Guitarra', 'Baixo', 'Bateria', 'Som', 'Projeção'];
+  const EXEMPLO = {"site":{"nome":"Ministério de Louvor","igreja":""},"louvores":[{"id":"l1","nome":"Ousado Amor","artista":"Isaías Saad","tom":"G","video":"https://www.youtube.com/results?search_query=ousado+amor+isaias+saad","cifra":"https://www.google.com/search?q=cifra+ousado+amor+isaias+saad"},{"id":"l2","nome":"Lugar Secreto","artista":"Gabriela Rocha","tom":"A","video":"https://www.youtube.com/results?search_query=lugar+secreto+gabriela+rocha","cifra":"https://www.google.com/search?q=cifra+lugar+secreto+gabriela+rocha"},{"id":"l3","nome":"Raridade","artista":"Anderson Freire","tom":"D","video":"https://www.youtube.com/results?search_query=raridade+anderson+freire","cifra":""},{"id":"l4","nome":"Faz Chover","artista":"Fernandinho","tom":"E","video":"https://www.youtube.com/results?search_query=faz+chover+fernandinho","cifra":"https://www.google.com/search?q=cifra+faz+chover+fernandinho"},{"id":"l5","nome":"Galileu","artista":"Fernandinho","tom":"C","video":"https://www.youtube.com/results?search_query=galileu+fernandinho","cifra":"https://www.google.com/search?q=cifra+galileu+fernandinho"},{"id":"l6","nome":"Grande é o Senhor","artista":"Adhemar de Campos","tom":"Bb","video":"https://www.youtube.com/results?search_query=grande+e+o+senhor+adhemar+de+campos","cifra":"https://www.google.com/search?q=cifra+grande+e+o+senhor+adhemar+de+campos"},{"id":"l7","nome":"Santo Espírito","artista":"Laura Souguellis","tom":"D","video":"https://www.youtube.com/results?search_query=santo+espirito+laura+souguellis","cifra":"https://www.google.com/search?q=cifra+santo+espirito+laura+souguellis"},{"id":"l8","nome":"Ninguém Explica Deus","artista":"Preto no Branco","tom":"","video":"https://www.youtube.com/results?search_query=ninguem+explica+deus+preto+no+branco","cifra":"https://www.google.com/search?q=cifra+ninguem+explica+deus+preto+no+branco"}],"cultos":[{"id":"c1","data":"2026-12-27","hora":"19:00","titulo":"Culto de Domingo","escala":[{"funcao":"Ministro","nome":"Juliana"},{"funcao":"Backing","nome":"Pedro e Ana"},{"funcao":"Teclado","nome":"Rafael"},{"funcao":"Violão","nome":"Lucas"},{"funcao":"Guitarra","nome":"Thiago"},{"funcao":"Baixo","nome":"Bruno"},{"funcao":"Bateria","nome":"Diego"},{"funcao":"Som","nome":"Carlos"},{"funcao":"Projeção","nome":"Mariana"}],"musicas":["Ousado Amor","Lugar Secreto","Raridade","Faz Chover"]},{"id":"c2","data":"2027-01-03","hora":"19:00","titulo":"Culto de Domingo","escala":[{"funcao":"Ministro","nome":"Pedro"},{"funcao":"Backing","nome":"Juliana e Ana"},{"funcao":"Teclado","nome":"Rafael"},{"funcao":"Violão","nome":"Lucas"},{"funcao":"Baixo","nome":"Bruno"},{"funcao":"Bateria","nome":"Diego"},{"funcao":"Som","nome":"Carlos"},{"funcao":"Projeção","nome":"Mariana"}],"musicas":["Galileu","Grande é o Senhor","Ousado Amor"]},{"id":"c3","data":"2027-01-10","hora":"19:00","titulo":"Culto de Domingo","escala":[{"funcao":"Ministro","nome":"Juliana"},{"funcao":"Backing","nome":"Pedro e Ana"},{"funcao":"Teclado","nome":"Rafael"},{"funcao":"Guitarra","nome":"Thiago"},{"funcao":"Baixo","nome":"Bruno"},{"funcao":"Bateria","nome":"Diego"},{"funcao":"Som","nome":"Carlos"},{"funcao":"Projeção","nome":"Mariana"}],"musicas":["Raridade","Santo Espírito",{"nome":"Lugar Secreto","tom":"B"}]}],"eventos":[{"id":"e1","data":"2026-12-31","hora":"22:00","titulo":"Culto de Virada de Ano","local":"Templo Sede","descricao":"Noite de gratidão e oração para começar o ano na presença de Deus. Escala especial: todo o ministério."},{"id":"e2","data":"2027-01-16","hora":"15:00","titulo":"Ensaio geral do ministério","local":"Sala de Música","descricao":"Ensaio com toda a equipe para o repertório do mês. Traga seu instrumento e a pasta de cifras."},{"id":"e3","data":"2027-01-30","hora":"19:30","titulo":"Noite de Louvor e Adoração","local":"Templo Sede","descricao":"Culto especial só de louvor, aberto à família. Passagem de som às 17h."}]};
+
+  let dados = { site: { nome: 'Ministério de Louvor', igreja: '' }, louvores: [], cultos: [], eventos: [] };
+  let baseAssin = '';             // "assinatura" da última versão carregada/publicada
+  let veioDoGit = false;          // os dados abertos são os que estão publicados no GitHub
+  let aba = 'cultos';
+  let filtroL = '';
+  let filtroC = '';               // filtro ativo da lista de louvores (ver FILTROS)
+  let ocupado = false;
+  let cfg = lerCfg();          // publicação guardada neste aparelho
+  let cfgForm = { ...cfg };    // o que está digitado na tela de ajustes
+  let ed = null, tipo = '', edInicial = '';   // item aberto no formulário
+
+  class ErroUI extends Error {}
+
+  // compara só o conteúdo (ignora ids e data de publicação)
+  function canon(v) {
+    if (Array.isArray(v)) return v.map(canon);
+    if (v && typeof v === 'object') {
+      const o = {};
+      Object.keys(v).sort().forEach((k) => { if (k !== 'id' && k !== 'atualizadoEm') o[k] = canon(v[k]); });
+      return o;
+    }
+    return v;
+  }
+  const assin = (d) => JSON.stringify(canon(d));
+  const sujo = () => assin(dados) !== baseAssin;
+  baseAssin = assin(dados);   // o painel vazio do início não conta como "alterado"
+
+  function normalizar(d) {
+    const o = d && typeof d === 'object' ? d : {};
+    const objs = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+    const r = { ...o };
+    r.site = { nome: 'Ministério de Louvor', igreja: '', ...(o.site && typeof o.site === 'object' ? o.site : {}) };
+    r.louvores = objs(o.louvores)
+      .map((l) => {
+        const { categoria, ...resto } = l;
+        const x = { ...resto, id: l.id || novoId(), nome: txt(l.nome).trim(), artista: txt(l.artista), tom: txt(l.tom), video: txt(l.video), cifra: txt(l.cifra) };
+        const cat = normCat(categoria);
+        if (cat) x.categoria = cat;
+        return x;
+      })
+      .filter((l) => l.nome);
+    r.cultos = objs(o.cultos).map((c) => ({
+      ...c,
+      id: c.id || novoId(),
+      data: dataIso(c.data) || txt(c.data),
+      hora: horaInput(c.hora),
+      titulo: txt(c.titulo),
+      escala: objs(c.escala).map((p) => ({ ...p, funcao: txt(p.funcao), nome: txt(p.nome) })),
+      musicas: (Array.isArray(c.musicas) ? c.musicas : []).filter((m) => (typeof m === 'string' && m.trim()) || (m && typeof m === 'object' && txt(m.nome).trim()))
+    }));
+    r.eventos = objs(o.eventos).map((e) => ({
+      ...e,
+      id: e.id || novoId(),
+      data: dataIso(e.data) || txt(e.data),
+      hora: horaInput(e.hora),
+      titulo: txt(e.titulo), local: txt(e.local), descricao: txt(e.descricao)
+    }));
+    return r;
+  }
+
+  const nomeMus = (m) => (typeof m === 'string' ? m : txt(m && m.nome));
+  const achar = (nome) => dados.louvores.find((l) => sem(l.nome) === sem(nome));
+  const usos = (nome) => dados.cultos.filter((c) => c.musicas.some((m) => sem(nomeMus(m)) === sem(nome))).length;
+
+  /* ---------- rascunho (fica só neste aparelho até publicar) ---------- */
+  function salvarRascunho() {
+    try {
+      if (!sujo()) localStorage.removeItem(K_RASC);
+      else localStorage.setItem(K_RASC, JSON.stringify({ base: baseAssin, dados }));
+    } catch (e) {}
+  }
+  function lerRascunho() { try { return JSON.parse(localStorage.getItem(K_RASC) || 'null'); } catch (e) { return null; } }
+
+  function mudou() { salvarRascunho(); atualizarEstado(); }
+
+  /* ---------- publicação (GitHub) ---------- */
+  function autoRepo() {
+    const h = location.hostname;
+    if (!/\.github\.io$/i.test(h)) return '';
+    const primeiro = location.pathname.split('/')[1] || '';
+    return `${h.split('.')[0]}/${primeiro && !/\./.test(primeiro) ? primeiro : h}`;
+  }
+  function lerCfg() {
+    let c = {};
+    try { c = JSON.parse(localStorage.getItem(K_CFG) || '{}') || {}; } catch (e) {}
+    return { repo: c.repo || autoRepo(), branch: c.branch || 'main', arquivo: c.arquivo || 'dados.json', token: c.token || '' };
+  }
+  function salvarCfg() { try { localStorage.setItem(K_CFG, JSON.stringify(cfg)); } catch (e) {} }
+  const repoOk = (r) => /^[^/\s]+\/[^/\s]+$/.test(txt(r).trim());
+  const cfgOk = () => !!(cfg.token && repoOk(cfg.repo) && cfg.arquivo.trim() && cfg.branch.trim());
+  const apiRepo = (c = cfg) => `${API}/repos/${c.repo.trim()}`;
+  const apiArq = (c = cfg) => `${apiRepo(c)}/contents/${c.arquivo.trim().replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')}`;
+  const hdr = (c = cfg, json = false) => ({ 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + c.token.trim(), ...(json ? { 'Content-Type': 'application/json' } : {}) });
+  // o GitHub deixa o navegador guardar cada GET por 1 minuto: o "t" garante o dado de agora
+  const bust = (u) => u + (u.includes('?') ? '&' : '?') + 't=' + Date.now();
+  const ramo = (b) => txt(b).trim().split('/').map(encodeURIComponent).join('/');
+
+  function b64enc(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function b64dec(b64) {
+    const bin = atob(txt(b64).replace(/\s/g, ''));
+    return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+  }
+
+  async function erroGit(r) {
+    let msg = '';
+    try { msg = (await r.json()).message || ''; } catch (e) {}
+    if (r.status === 401) return 'O GitHub não aceitou o token (inválido ou vencido). Crie um novo em Ajustes.';
+    if (r.status === 403) return /rate limit/i.test(msg)
+      ? 'Limite de uso do GitHub atingido. Tente de novo em alguns minutos.'
+      : 'O token não tem permissão para gravar neste repositório. Ative "Contents: Read and write".';
+    if (r.status === 404) return 'Repositório, branch ou permissão não encontrados. Confira o nome do repositório, a branch e o acesso do token.';
+    if (r.status === 409 || r.status === 422) return 'O arquivo mudou no GitHub enquanto você publicava. Tente publicar de novo.';
+    return `O GitHub respondeu com erro ${r.status}${msg ? ': ' + msg : ''}.`;
+  }
+  const SEM_REDE = 'Sem conexão com o GitHub. Confira a internet e tente de novo.';
+
+  async function publicar() {
+    if (ocupado) return;
+    if (!sujo()) { aviso('Não há alterações para publicar.'); return; }
+    if (!cfgOk()) {
+      trocarAba('ajustes');
+      aviso('Antes de publicar, configure o GitHub aqui em Ajustes (ou baixe o dados.json).', true);
+      return;
+    }
+    ocupado = true; atualizarEstado();
+    try {
+      let atual = null;
+      const r1 = await fetch(bust(`${apiArq()}?ref=${encodeURIComponent(cfg.branch.trim())}`), { headers: hdr() });
+      if (r1.status !== 404) {
+        if (!r1.ok) throw new ErroUI(await erroGit(r1));
+        atual = await r1.json();
+        let remoto = null;
+        try { remoto = normalizar(JSON.parse(b64dec(atual.content))); } catch (e) {}
+        if (remoto && assin(remoto) !== baseAssin) {
+          if (!confirm('Os dados no GitHub foram alterados (em outro aparelho ou por outra pessoa) depois que você abriu o painel.\n\nPublicar agora vai SUBSTITUIR essas mudanças pelas suas.\n\nPublicar mesmo assim?')) {
+            aviso('Publicação cancelada.');
+            return;
+          }
+        }
+      }
+      const saida = { ...dados, atualizadoEm: new Date().toISOString() };
+      const corpo = { message: 'Atualiza os dados do site (painel)', content: b64enc(JSON.stringify(saida, null, 2) + '\n'), branch: cfg.branch.trim() };
+      if (atual && atual.sha) corpo.sha = atual.sha;
+      const r2 = await fetch(apiArq(), { method: 'PUT', headers: hdr(cfg, true), body: JSON.stringify(corpo) });
+      if (!r2.ok) throw new ErroUI(await erroGit(r2));
+      dados.atualizadoEm = saida.atualizadoEm;
+      baseAssin = assin(dados);
+      veioDoGit = true;
+      try { localStorage.removeItem(K_RASC); } catch (e) {}
+      aviso('Publicado! O site da equipe atualiza em 1 a 2 minutos.');
+    } catch (e) {
+      aviso(e instanceof ErroUI ? e.message : SEM_REDE, true);
+    } finally {
+      ocupado = false; atualizarEstado();
+    }
+  }
+
+  async function testarGit() {
+    const st = $('#pub-status');
+    const c = { ...cfgForm };
+    c.repo = txt(c.repo).trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+    c.branch = txt(c.branch).trim() || 'main';
+    c.arquivo = txt(c.arquivo).trim() || 'dados.json';
+    c.token = txt(c.token).trim();
+    const mostra = (ok, m) => { st.hidden = false; st.className = 'st ' + (ok ? 'ok' : 'ruim'); st.textContent = m; };
+    if (!repoOk(c.repo)) return mostra(false, 'Escreva o repositório no formato dono/repositório (ex.: maria/louvor-igreja).');
+    if (!c.token) return mostra(false, 'Cole o token do GitHub.');
+    st.hidden = false; st.className = 'st'; st.textContent = 'Testando...';
+    try {
+      const r = await fetch(bust(apiRepo(c)), { headers: hdr(c) });
+      if (!r.ok) return mostra(false, await erroGit(r));
+      const info = await r.json();
+      const rb = await fetch(bust(`${apiRepo(c)}/branches/${ramo(c.branch)}`), { headers: hdr(c) });
+      if (rb.status === 404) return mostra(false, `A branch "${c.branch}" não existe em ${info.full_name || c.repo}${info.default_branch ? ` (a branch padrão é "${info.default_branch}")` : ''}.`);
+      if (!rb.ok) return mostra(false, await erroGit(rb));
+      const ra = await fetch(bust(`${apiArq(c)}?ref=${encodeURIComponent(c.branch)}`), { headers: hdr(c) });
+      let msg = `Conectado a ${info.full_name || c.repo}. `;
+      if (ra.ok) msg += `O arquivo ${c.arquivo} foi encontrado.`;
+      else if (ra.status === 404) msg += `O arquivo ${c.arquivo} ainda não existe: ele será criado na primeira publicação.`;
+      else return mostra(false, await erroGit(ra));
+      if (info.permissions && info.permissions.push === false) msg += ' Atenção: sua conta só tem leitura neste repositório.';
+      cfg = c; cfgForm = { ...c };
+      salvarCfg();
+      $$('[data-c]').forEach((el) => { el.value = c[el.dataset.c]; });
+      const esq = $('[data-act=esquecer-token]'); if (esq) esq.hidden = false;
+      mostra(true, msg + ' Configuração salva neste aparelho.');
+      atualizarEstado();
+    } catch (e) {
+      mostra(false, SEM_REDE);
+    }
+  }
+
+  /* ---------- carregar os dados ---------- */
+  async function carregar() {
+    let bruto = null, fonte = '';
+    if (cfgOk()) {
+      try {
+        const r = await fetch(bust(`${apiArq()}?ref=${encodeURIComponent(cfg.branch.trim())}`), { headers: hdr() });
+        if (r.ok) { bruto = JSON.parse(b64dec((await r.json()).content)); fonte = 'github'; }
+        else if (r.status !== 404) aviso(await erroGit(r), true);
+      } catch (e) { /* sem rede ou arquivo ilegível: tenta o do site */ }
+    }
+    if (!bruto) {
+      try {
+        const r = await fetch('dados.json?t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) { bruto = await r.json(); fonte = 'site'; }
+      } catch (e) {}
+    }
+    if (!bruto || typeof bruto !== 'object') { bruto = EXEMPLO; fonte = 'exemplo'; }
+    dados = normalizar(bruto);
+    baseAssin = assin(dados);
+    veioDoGit = fonte === 'github';
+
+    const rasc = lerRascunho();
+    if (rasc && rasc.dados && assin(normalizar(rasc.dados)) !== baseAssin) {
+      const usar = rasc.base === baseAssin
+        || confirm('Há alterações não publicadas guardadas neste aparelho, mas os dados do site mudaram depois delas.\n\nOK = continuar com as alterações guardadas\nCancelar = descartar e usar os dados atuais');
+      if (usar) { dados = normalizar(rasc.dados); setTimeout(() => aviso('Recuperei as alterações que ainda não tinham sido publicadas.'), 300); }
+      else { try { localStorage.removeItem(K_RASC); } catch (e) {} }
+    }
+    if (fonte === 'exemplo') setTimeout(() => aviso('Não achei o arquivo dados.json: comecei com dados de exemplo. Ao publicar, o arquivo é criado.', true), 300);
+  }
+
+  /* ---------- avisos ---------- */
+  let tToast;
+  function aviso(msg, ruim = false) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.className = 'toast' + (ruim ? ' ruim' : '');
+    t.hidden = false;
+    clearTimeout(tToast);
+    tToast = setTimeout(() => { t.hidden = true; }, ruim ? 8000 : 4500);
+  }
+
+  function atualizarEstado() {
+    const s = sujo();
+    const el = $('#estado');
+    el.classList.toggle('sujo', s);
+    el.textContent = s ? 'Alterações ainda não publicadas' : (veioDoGit ? 'Tudo publicado' : 'Sem alterações');
+    const b = $('#publicar');
+    b.disabled = !s || ocupado;
+    b.innerHTML = ic('upload') + `<span>${ocupado ? 'Publicando...' : 'Publicar'}</span>`;
+  }
+
+  /* ---------- telas ---------- */
+  function cardCulto(c, destaque) {
+    const d = lerData(c.data);
+    const tile = d
+      ? `<span class="tile${destaque ? ' destaque' : ''}" aria-hidden="true"><b>${d.getDate()}</b><span>${esc(mesCurto(d))}</span></span>`
+      : '<span class="tile" aria-hidden="true"><b>?</b><span>data</span></span>';
+    const pessoas = c.escala.filter((p) => p.nome.trim()).length;
+    const mus = c.musicas.length;
+    const sub1 = d ? esc(diaCurto(d)) + (c.hora ? ' · ' + esc(horaTxt(c.hora)) : '') : '<span class="chip aviso">data inválida</span>';
+    return `<article class="item">
+      <button class="item-main" type="button" data-act="editar-culto" data-id="${esc(c.id)}">
+        ${tile}
+        <span class="item-info">
+          <span class="nm">${esc(c.titulo || 'Culto')}</span>
+          <span class="sb">${sub1}</span>
+          <span class="sb"><span class="nw">${pessoas} ${pessoas === 1 ? 'pessoa' : 'pessoas'}</span> · <span class="nw">${mus} ${mus === 1 ? 'louvor' : 'louvores'}</span></span>
+        </span>
+      </button>
+      <div class="item-acoes">
+        <button class="ib" type="button" data-act="duplicar-culto" data-id="${esc(c.id)}" aria-label="Duplicar culto" title="Duplicar">${ic('copy')}</button>
+        <button class="ib perigo" type="button" data-act="excluir-culto" data-id="${esc(c.id)}" aria-label="Excluir culto" title="Excluir">${ic('trash')}</button>
+      </div>
+    </article>`;
+  }
+
+  function viewCultos() {
+    const hoje = hoje0();
+    const todos = [...dados.cultos].sort(porData);
+    const fut = todos.filter((c) => { const d = lerData(c.data); return d && d >= hoje; });
+    const ant = todos.filter((c) => !fut.includes(c)).reverse();
+    return `<div class="sec-topo"><h2>Cultos</h2><button type="button" class="b btn-p peq" data-act="novo-culto">${ic('plus')}Novo culto</button></div>
+      ${fut.length ? fut.map((c, i) => cardCulto(c, i === 0)).join('') : `<div class="vazio">${ic('users')}<p>Nenhum culto marcado. Toque em "Novo culto" para montar a escala e o repertório.</p></div>`}
+      ${ant.length ? `<details class="ant"><summary>Anteriores (${ant.length})</summary>${ant.map((c) => cardCulto(c, false)).join('')}</details>` : ''}`;
+  }
+
+  function cardLouvor(l) {
+    const semVideo = !link(l.video), semCifra = !link(l.cifra);
+    // os botões de categoria ficam fora do botão que abre o formulário (botão dentro de botão não vale)
+    const botaoCat = (c) => `<button type="button" class="cat-b ${c.id}" data-act="cat" data-id="${esc(l.id)}" data-cat="${c.id}" aria-pressed="${l.categoria === c.id}" aria-label="${esc(l.nome)}: ${c.nome}">${c.nome}</button>`;
+    return `<article class="item item-l">
+      <button class="item-main" type="button" data-act="editar-louvor" data-id="${esc(l.id)}">
+        <span class="item-info">
+          <span class="nm">${esc(l.nome)}</span>
+          ${l.artista ? `<span class="sb">${esc(l.artista)}</span>` : ''}
+          <span class="chips">
+            ${l.tom ? `<span class="chip tom">Tom ${esc(l.tom)}</span>` : ''}
+            ${semVideo ? '<span class="chip aviso">sem link do vídeo</span>' : ''}
+            ${semCifra ? '<span class="chip aviso">sem link da cifra</span>' : ''}
+          </span>
+        </span>
+      </button>
+      <div class="item-acoes">
+        <button class="ib perigo" type="button" data-act="excluir-louvor" data-id="${esc(l.id)}" aria-label="Excluir louvor" title="Excluir">${ic('trash')}</button>
+      </div>
+      <div class="cat-rapida">${CATS.map(botaoCat).join('')}</div>
+    </article>`;
+  }
+
+  function viewLouvores() {
+    return `<div class="sec-topo"><h2>Louvores</h2><button type="button" class="b btn-p peq" data-act="novo-louvor">${ic('plus')}Novo louvor</button></div>
+      <div class="busca">${ic('search')}<input id="busca-l" type="search" placeholder="Buscar louvor ou artista" value="${esc(filtroL)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar louvor ou artista"></div>
+      <div class="filtros" id="filtros-l" role="group" aria-label="Filtrar louvores">${FILTROS.map((f) => `<button type="button" class="fil" data-act="filtro-l" data-fil="${f.id}" aria-pressed="false">${esc(f.rotulo)} <span class="n">0</span></button>`).join('')}</div>
+      <p class="contagem" id="cont-l"></p>
+      <div id="lista-l"></div>`;
+  }
+  function listaLouvores() {
+    const q = sem(filtroL);
+    const todos = [...dados.louvores].sort(porNome);
+    const fil = FILTROS.find((x) => x.id === filtroC) || FILTROS[0];
+    const base = todos.filter(fil.ok);
+    const achados = q ? base.filter((l) => sem(l.nome).includes(q) || sem(l.artista).includes(q)) : base;
+    const pal = todos.length === 1 ? 'louvor' : 'louvores';
+    $('#cont-l').textContent = !todos.length ? '' : (q || fil.id) ? `${achados.length} de ${todos.length} ${pal}` : `${todos.length} ${pal}`;
+    // os chips não são redesenhados: só a contagem e o estado mudam (o foco do teclado não se perde)
+    $('#filtros-l').hidden = !todos.length;
+    $$('#filtros-l [data-fil]').forEach((b) => {
+      const f = FILTROS.find((x) => x.id === b.dataset.fil);
+      b.setAttribute('aria-pressed', String(f.id === fil.id));
+      $('.n', b).textContent = todos.filter(f.ok).length;
+    });
+    $('#lista-l').innerHTML = !todos.length
+      ? `<div class="vazio">${ic('music')}<p>Nenhum louvor cadastrado. Toque em "Novo louvor" e cole os links direto do vídeo e da cifra.</p></div>`
+      : achados.length ? achados.map(cardLouvor).join('')
+        : `<div class="vazio">${ic(q ? 'search' : 'music')}<p>${q || !VAZIO_FILTRO[fil.id] ? 'Nenhum louvor encontrado.' : VAZIO_FILTRO[fil.id]}</p></div>`;
+  }
+
+  function cardEvento(e, destaque) {
+    const d = lerData(e.data);
+    const tile = d
+      ? `<span class="tile${destaque ? ' destaque' : ''}" aria-hidden="true"><b>${d.getDate()}</b><span>${esc(mesCurto(d))}</span></span>`
+      : '<span class="tile" aria-hidden="true"><b>?</b><span>data</span></span>';
+    const sub1 = d ? esc(diaCurto(d)) + (e.hora ? ' · ' + esc(horaTxt(e.hora)) : '') : '<span class="chip aviso">data inválida</span>';
+    return `<article class="item">
+      <button class="item-main" type="button" data-act="editar-evento" data-id="${esc(e.id)}">
+        ${tile}
+        <span class="item-info">
+          <span class="nm">${esc(e.titulo || 'Evento')}</span>
+          <span class="sb">${sub1}</span>
+          ${e.local ? `<span class="sb">${esc(e.local)}</span>` : ''}
+        </span>
+      </button>
+      <div class="item-acoes">
+        <button class="ib perigo" type="button" data-act="excluir-evento" data-id="${esc(e.id)}" aria-label="Excluir evento" title="Excluir">${ic('trash')}</button>
+      </div>
+    </article>`;
+  }
+
+  function viewEventos() {
+    const hoje = hoje0();
+    const todos = [...dados.eventos].sort(porData);
+    const fut = todos.filter((e) => { const d = lerData(e.data); return d && d >= hoje; });
+    const ant = todos.filter((e) => !fut.includes(e)).reverse();
+    return `<div class="sec-topo"><h2>Eventos</h2><button type="button" class="b btn-p peq" data-act="novo-evento">${ic('plus')}Novo evento</button></div>
+      ${fut.length ? fut.map((e, i) => cardEvento(e, i === 0)).join('') : `<div class="vazio">${ic('calendar')}<p>Nenhum evento marcado. Toque em "Novo evento" para incluir ensaios e programações.</p></div>`}
+      ${ant.length ? `<details class="ant"><summary>Anteriores (${ant.length})</summary>${ant.map((e) => cardEvento(e, false)).join('')}</details>` : ''}`;
+  }
+
+  function viewAjustes() {
+    cfgForm = { ...cfg };
+    return `<div class="sec-topo"><h2>Ajustes</h2></div>
+
+      <section class="painel">
+        <h3>Site</h3>
+        <p class="dica">O topo do site mostra a logo do ministério. O nome aparece na aba do navegador e neste painel.</p>
+        <label class="campo"><span>Nome do ministério</span><input data-s="nome" value="${esc(dados.site.nome)}" autocomplete="off" maxlength="80"></label>
+        <label class="campo" style="margin-bottom:0"><span>Igreja (opcional)</span><input data-s="igreja" value="${esc(dados.site.igreja)}" autocomplete="off" maxlength="80"></label>
+      </section>
+
+      <section class="painel" id="sec-pub">
+        <h3>Publicação</h3>
+        <p class="dica">Ao tocar em Publicar, o painel grava o arquivo ${esc(cfg.arquivo || 'dados.json')} no seu repositório do GitHub e o site da equipe lê dele.</p>
+        <label class="campo"><span>Repositório (dono/nome)</span><input data-c="repo" value="${esc(cfgForm.repo)}" placeholder="seu-usuario/seu-repositorio" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        <div class="linha2">
+          <label class="campo"><span>Branch</span><input data-c="branch" value="${esc(cfgForm.branch)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label class="campo"><span>Arquivo</span><input data-c="arquivo" value="${esc(cfgForm.arquivo)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        </div>
+        <label class="campo"><span>Token do GitHub</span><input data-c="token" type="password" value="${esc(cfgForm.token)}" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        <div class="botoes">
+          <button type="button" class="b btn-p" data-act="testar-git">Testar e salvar</button>
+          <button type="button" class="b btn-s" data-act="esquecer-token" ${cfg.token ? '' : 'hidden'}>Esquecer token</button>
+        </div>
+        <p class="st" id="pub-status" role="status" ${cfgOk() ? '' : 'hidden'}>${cfgOk() ? 'Publicação configurada neste aparelho.' : ''}</p>
+        <details class="ajuda">
+          <summary>Como criar o token do GitHub</summary>
+          <ol>
+            <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+            <li>Dê um nome (ex.: Painel Louvor) e escolha a validade.</li>
+            <li>Em "Repository access", marque "Only select repositories" e escolha o repositório do site.</li>
+            <li>Em "Permissions", abra "Repository permissions" e coloque "Contents" em "Read and write".</li>
+            <li>Toque em "Generate token", copie o código (começa com github_pat_) e cole acima.</li>
+          </ol>
+          <p class="dica">O token fica guardado só neste aparelho. Quem não tiver o token não consegue publicar, mesmo abrindo esta página.</p>
+        </details>
+      </section>
+
+      <section class="painel">
+        <h3>Dados</h3>
+        <p class="dica">Baixe o arquivo para guardar uma cópia ou para enviar ao GitHub à mão. Ao importar, os dados atuais são substituídos.</p>
+        <div class="botoes">
+          <button type="button" class="b btn-s" data-act="baixar">${ic('download')}Baixar dados.json</button>
+          <button type="button" class="b btn-s" data-act="importar">${ic('fileup')}Importar</button>
+        </div>
+        <p class="dica mt">Para começar do zero, apague os dados de exemplo. O site só muda quando você tocar em Publicar.</p>
+        <div class="botoes">
+          <button type="button" class="b btn-d" data-act="apagar-tudo">${ic('trash')}Apagar todos os dados</button>
+          ${sujo() ? '<button type="button" class="b btn-s" data-act="descartar">Descartar alterações</button>' : ''}
+        </div>
+      </section>`;
+  }
+
+  function render() {
+    $$('.menu button').forEach((b) => b.setAttribute('aria-current', b.dataset.aba === aba ? 'page' : 'false'));
+    $('#subtitulo').textContent = dados.site.nome || 'Ministério de Louvor';
+    const v = { cultos: viewCultos, louvores: viewLouvores, eventos: viewEventos, ajustes: viewAjustes }[aba] || viewCultos;
+    $('#pagina').innerHTML = v();
+    if (aba === 'louvores') listaLouvores();
+    atualizarEstado();
+  }
+
+  const ABAS = ['cultos', 'louvores', 'eventos', 'ajustes'];
+  function trocarAba(a, mudarEndereco = true) {
+    aba = ABAS.includes(a) ? a : 'cultos';
+    if (mudarEndereco) { try { history.replaceState(null, '', '#' + aba); } catch (e) {} }
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- formulários (diálogo) ---------- */
+  const dlg = $('#dlg');
+
+  function abrirDlg(titulo, comExcluir) {
+    dlg.innerHTML = `<form class="dlg" id="dform" novalidate>
+      <div class="dlg-topo"><h2 id="dlg-titulo">${esc(titulo)}</h2><button class="ib" type="button" data-act="fechar" aria-label="Fechar">${ic('x')}</button></div>
+      <div class="dlg-corpo"></div>
+      <div class="dlg-pe">
+        ${comExcluir ? '<button type="button" class="b btn-d" data-act="excluir-dlg">Excluir</button>' : ''}
+        <button type="submit" class="b btn-p">Salvar</button>
+      </div>
+    </form>`;
+    redesenhar();
+    edInicial = JSON.stringify(ed);
+    if (!dlg.open) dlg.showModal();
+    $('.dlg-corpo', dlg).scrollTop = 0;
+  }
+
+  function redesenhar(foco) {
+    const corpo = $('.dlg-corpo', dlg);
+    if (!corpo) return;
+    const y = corpo.scrollTop;
+    corpo.innerHTML = tipo === 'culto' ? htmlCulto() : tipo === 'louvor' ? htmlLouvor() : htmlEvento();
+    corpo.scrollTop = y;
+    if (foco) { const el = $(foco, dlg); if (el) el.focus(); }
+  }
+
+  function erroDlg(msg) {
+    const el = $('#erro', dlg);
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    $('.dlg-corpo', dlg).scrollTop = 0;
+  }
+
+  function fecharDlg() { ed = null; tipo = ''; if (dlg.open) dlg.close(); }
+  function pedirFechar() {
+    if (ed && JSON.stringify(ed) !== edInicial && !confirm('Descartar as alterações deste formulário?')) return;
+    fecharDlg();
+  }
+
+  /* louvor */
+  function htmlLouvor() {
+    return `<p class="erro" id="erro" hidden></p>
+      <label class="campo"><span>Nome do louvor</span><input data-f="nome" value="${esc(ed.nome)}" autocomplete="off" placeholder="Ex.: Ousado Amor" maxlength="120"></label>
+      <div class="linha2">
+        <label class="campo"><span>Artista (opcional)</span><input data-f="artista" value="${esc(ed.artista)}" autocomplete="off" maxlength="120"></label>
+        <label class="campo"><span>Tom (opcional)</span><input data-f="tom" value="${esc(ed.tom)}" autocomplete="off" maxlength="6" placeholder="G"></label>
+      </div>
+      <div class="campo" role="radiogroup" aria-labelledby="rot-cat">
+        <span id="rot-cat">Categoria (opcional)</span>
+        <div class="seg">
+          ${[...CATS, { id: '', nome: 'Nenhuma' }].map((c) => `<label><input type="radio" name="cat" data-f="categoria" value="${c.id}"${(ed.categoria || '') === c.id ? ' checked' : ''}><span>${c.nome}</span></label>`).join('')}
+        </div>
+      </div>
+      <label class="campo"><span>Link do vídeo</span><input data-f="video" value="${esc(ed.video)}" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="https://youtu.be/..."></label>
+      <button type="button" class="b btn-s peq" data-act="achar-video">${ic('search')}Procurar no YouTube</button>
+      <label class="campo mt"><span>Link da cifra</span><input data-f="cifra" value="${esc(ed.cifra)}" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="https://www.cifraclub.com.br/..."></label>
+      <button type="button" class="b btn-s peq" data-act="achar-cifra">${ic('search')}Procurar a cifra</button>
+      <p class="dica mt">Os botões abrem a busca em outra aba. Escolha o resultado certo, copie o endereço e cole aqui: assim a equipe vai direto no link.</p>`;
+  }
+  function dlgLouvor(l) {
+    tipo = 'louvor';
+    ed = l ? { categoria: '', ...clonar(l) } : { id: novoId(), nome: '', artista: '', tom: '', video: '', cifra: '', categoria: '', novo: true };
+    abrirDlg(l ? 'Editar louvor' : 'Novo louvor', !!l);
+  }
+  function salvarLouvor() {
+    const nome = ed.nome.trim();
+    if (!nome) return erroDlg('Escreva o nome do louvor.');
+    const dup = dados.louvores.find((l) => l.id !== ed.id && sem(l.nome) === sem(nome));
+    if (dup) return erroDlg(`Já existe um louvor chamado "${dup.nome}".`);
+    const video = link(ed.video), cifra = link(ed.cifra);
+    if (ed.video.trim() && !video) return erroDlg('O link do vídeo não parece um endereço válido.');
+    if (ed.cifra.trim() && !cifra) return erroDlg('O link da cifra não parece um endereço válido.');
+    const { novo, categoria, ...resto } = ed;
+    const obj = { ...resto, nome, artista: ed.artista.trim(), tom: ed.tom.trim(), video, cifra };
+    const cat = normCat(categoria);
+    if (cat) obj.categoria = cat;
+    const i = dados.louvores.findIndex((l) => l.id === ed.id);
+    if (i >= 0) {
+      const velho = dados.louvores[i].nome;
+      dados.louvores[i] = obj;
+      if (velho !== nome) renomearRefs(velho, nome);
+    } else dados.louvores.push(obj);
+    fecharDlg(); mudou(); render(); aviso('Louvor salvo.');
+  }
+  function renomearRefs(velho, novo) {
+    const k = sem(velho);
+    dados.cultos.forEach((c) => {
+      c.musicas = c.musicas.map((m) => {
+        if (typeof m === 'string') return sem(m) === k ? novo : m;
+        return sem(m.nome) === k ? { ...m, nome: novo } : m;
+      });
+    });
+  }
+
+  /* culto */
+  function pessoaHtml(p, i) {
+    return `<div class="pessoa">
+      <input class="in" list="funcoes" data-e="${i}.funcao" value="${esc(p.funcao)}" placeholder="Função" autocomplete="off">
+      <input class="in" data-e="${i}.nome" value="${esc(p.nome)}" placeholder="Nome" autocomplete="off">
+      <button type="button" class="ib" data-act="tira-pessoa" data-i="${i}" aria-label="Remover pessoa">${ic('x')}</button>
+    </div>`;
+  }
+  function repHtml(m, i, ultimo) {
+    const nome = nomeMus(m);
+    const cad = achar(nome);
+    const tomDia = typeof m === 'object' ? txt(m.tom) : '';
+    const detalhe = cad ? esc([cad.artista, nomeCat(cad.categoria), cad.tom ? 'Tom ' + cad.tom : ''].filter(Boolean).join(' · ')) : '';
+    return `<li class="rep">
+      <span class="num">${i + 1}</span>
+      <div class="rep-info">
+        <strong>${esc(cad ? cad.nome : nome)}</strong>
+        ${cad ? (detalhe ? `<small>${detalhe}</small>` : '') : '<small class="alerta">Não está na lista de louvores (sem links)</small>'}
+        <input class="in" data-t="${i}" value="${esc(tomDia)}" placeholder="Tom neste dia (opcional)" maxlength="6" autocomplete="off" aria-label="Tom neste dia">
+      </div>
+      <div class="rep-acoes">
+        <button type="button" class="ib" data-act="mus-sobe" data-i="${i}" aria-label="Subir" ${i === 0 ? 'disabled' : ''}>${ic('up')}</button>
+        <button type="button" class="ib" data-act="mus-desce" data-i="${i}" aria-label="Descer" ${ultimo ? 'disabled' : ''}>${ic('down')}</button>
+        <button type="button" class="ib" data-act="mus-tira" data-i="${i}" aria-label="Tirar do repertório">${ic('x')}</button>
+      </div>
+    </li>`;
+  }
+  // "2 júbilo · 3 adoração · 1 sem categoria" (só aparece se algum louvor já tem categoria)
+  function resumoRep() {
+    if (!ed.musicas.length || !dados.louvores.some((l) => l.categoria)) return '';
+    const n = { jubilo: 0, adoracao: 0, nenhuma: 0 };
+    ed.musicas.forEach((m) => { const c = achar(nomeMus(m)); n[c && c.categoria ? c.categoria : 'nenhuma']++; });
+    const partes = [];
+    if (n.jubilo) partes.push(`${n.jubilo} júbilo`);
+    if (n.adoracao) partes.push(`${n.adoracao} adoração`);
+    if (n.nenhuma) partes.push(`${n.nenhuma} sem categoria`);
+    return `<p class="dica resumo-rep">${partes.join(' · ')}</p>`;
+  }
+  function htmlCulto() {
+    const usados = new Set(ed.musicas.map((m) => sem(nomeMus(m))));
+    const opcoes = [...dados.louvores].sort(porNome).filter((l) => !usados.has(sem(l.nome)));
+    const vazioMsg = opcoes.length ? 'Escolha um louvor...' : (dados.louvores.length ? 'Todos os louvores já estão no repertório' : 'Cadastre os louvores na aba Louvores');
+    return `<p class="erro" id="erro" hidden></p>
+      <div class="linha2">
+        <label class="campo"><span>Data</span><input type="date" data-f="data" value="${esc(ed.data)}"></label>
+        <label class="campo"><span>Hora</span><input type="time" data-f="hora" value="${esc(ed.hora)}"></label>
+      </div>
+      <label class="campo"><span>Título</span><input data-f="titulo" value="${esc(ed.titulo)}" placeholder="Culto de Domingo" autocomplete="off" maxlength="80"></label>
+
+      <h3 class="sub-h">Escala</h3>
+      <div class="escala-l">${ed.escala.map(pessoaHtml).join('')}</div>
+      <div class="acoes-linha">
+        <button type="button" class="b btn-s peq" data-act="add-pessoa">${ic('plus')}Adicionar pessoa</button>
+        ${ed.escala.length ? '' : '<button type="button" class="b btn-s peq" data-act="funcoes-padrao">Usar funções padrão</button>'}
+      </div>
+      <datalist id="funcoes">${FUNCOES.map((f) => `<option value="${esc(f)}"></option>`).join('')}</datalist>
+
+      <h3 class="sub-h">Repertório</h3>
+      ${resumoRep()}
+      ${ed.musicas.length ? `<ol class="rep-l">${ed.musicas.map((m, i) => repHtml(m, i, i === ed.musicas.length - 1)).join('')}</ol>` : '<p class="dica" style="margin:0 0 12px">Nenhum louvor no repertório ainda.</p>'}
+      <label class="campo"><span>Adicionar louvor</span>
+        <select id="add-mus"><option value="">${esc(vazioMsg)}</option>${opcoes.map((l) => `<option value="${esc(l.nome)}">${esc(l.nome)}${l.artista ? ' - ' + esc(l.artista) : ''}</option>`).join('')}</select>
+      </label>`;
+  }
+  function dlgCulto(c, comoNovo = !c) {
+    tipo = 'culto';
+    ed = c ? clonar(c) : { id: novoId(), data: proximoDomingo(), hora: '19:00', titulo: 'Culto de Domingo', escala: [], musicas: [] };
+    abrirDlg(comoNovo ? 'Novo culto' : 'Editar culto', !comoNovo);
+  }
+  function duplicarCulto(id) {
+    const c = dados.cultos.find((x) => x.id === id);
+    if (!c) return;
+    const copia = clonar(c);
+    copia.id = novoId();
+    const d = lerData(c.data);
+    if (d) { d.setDate(d.getDate() + 7); copia.data = isoData(d); }
+    dlgCulto(copia, true);
+  }
+  function salvarCulto() {
+    if (!lerData(ed.data)) return erroDlg('Escolha a data do culto.');
+    const escala = ed.escala.map((p) => ({ ...p, funcao: p.funcao.trim(), nome: p.nome.trim() })).filter((p) => p.nome);
+    const obj = { ...ed, data: dataIso(ed.data), titulo: ed.titulo.trim(), escala };
+    const i = dados.cultos.findIndex((c) => c.id === ed.id);
+    if (i >= 0) dados.cultos[i] = obj; else dados.cultos.push(obj);
+    fecharDlg(); mudou(); render(); aviso('Culto salvo.');
+  }
+  function setTomDia(i, v) {
+    v = v.trim();
+    const m = ed.musicas[i];
+    if (typeof m === 'string') { if (v) ed.musicas[i] = { nome: m, tom: v }; return; }
+    const o = { ...m };
+    if (v) o.tom = v; else delete o.tom;
+    ed.musicas[i] = Object.keys(o).some((k) => k !== 'nome') ? o : o.nome;
+  }
+
+  /* evento */
+  function htmlEvento() {
+    return `<p class="erro" id="erro" hidden></p>
+      <div class="linha2">
+        <label class="campo"><span>Data</span><input type="date" data-f="data" value="${esc(ed.data)}"></label>
+        <label class="campo"><span>Hora</span><input type="time" data-f="hora" value="${esc(ed.hora)}"></label>
+      </div>
+      <label class="campo"><span>Título</span><input data-f="titulo" value="${esc(ed.titulo)}" placeholder="Ex.: Ensaio geral" autocomplete="off" maxlength="120"></label>
+      <label class="campo"><span>Local (opcional)</span><input data-f="local" value="${esc(ed.local)}" autocomplete="off" maxlength="120"></label>
+      <label class="campo"><span>Descrição (opcional)</span><textarea data-f="descricao" rows="4">${esc(ed.descricao)}</textarea></label>`;
+  }
+  function dlgEvento(e) {
+    tipo = 'evento';
+    ed = e ? clonar(e) : { id: novoId(), data: '', hora: '', titulo: '', local: '', descricao: '' };
+    abrirDlg(e ? 'Editar evento' : 'Novo evento', !!e);
+  }
+  function salvarEvento() {
+    if (!ed.titulo.trim()) return erroDlg('Escreva o título do evento.');
+    if (!lerData(ed.data)) return erroDlg('Escolha a data do evento.');
+    const obj = { ...ed, data: dataIso(ed.data), titulo: ed.titulo.trim(), local: ed.local.trim(), descricao: ed.descricao.trim() };
+    const i = dados.eventos.findIndex((x) => x.id === ed.id);
+    if (i >= 0) dados.eventos[i] = obj; else dados.eventos.push(obj);
+    fecharDlg(); mudou(); render(); aviso('Evento salvo.');
+  }
+
+  /* excluir */
+  function excluir(que, id) {
+    let ok = false;
+    if (que === 'culto') {
+      const c = dados.cultos.find((x) => x.id === id); if (!c) return;
+      const d = lerData(c.data);
+      if (!confirm(`Excluir o culto${d ? ' de ' + diaCurto(d) : ''}?`)) return;
+      dados.cultos = dados.cultos.filter((x) => x.id !== id); ok = true;
+    } else if (que === 'louvor') {
+      const l = dados.louvores.find((x) => x.id === id); if (!l) return;
+      const n = usos(l.nome);
+      const extra = n ? `\n\nEle está no repertório de ${n} ${n === 1 ? 'culto' : 'cultos'}; lá ele continua só com o nome, sem links.` : '';
+      if (!confirm(`Excluir o louvor "${l.nome}"?${extra}`)) return;
+      dados.louvores = dados.louvores.filter((x) => x.id !== id); ok = true;
+    } else if (que === 'evento') {
+      const e = dados.eventos.find((x) => x.id === id); if (!e) return;
+      if (!confirm(`Excluir o evento "${e.titulo || 'sem título'}"?`)) return;
+      dados.eventos = dados.eventos.filter((x) => x.id !== id); ok = true;
+    }
+    if (!ok) return;
+    fecharDlg(); mudou(); render(); aviso('Excluído.');
+  }
+
+  /* ---------- cópia dos dados ---------- */
+  function baixar() {
+    const saida = { ...dados, atualizadoEm: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(saida, null, 2) + '\n'], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'dados.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    aviso('Arquivo dados.json baixado.');
+  }
+  async function importar(arq) {
+    if (!arq) return;
+    try {
+      const j = JSON.parse(await arq.text());
+      if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('formato');
+      if (!confirm('Substituir os dados atuais pelos do arquivo?')) return;
+      dados = normalizar(j);
+      mudou(); render(); aviso('Dados importados. Toque em Publicar para enviar.');
+    } catch (e) {
+      aviso('Não consegui ler esse arquivo. Ele precisa ser um dados.json válido.', true);
+    }
+  }
+
+  /* ---------- tema ---------- */
+  const raiz = document.documentElement;
+  function aplicarTema(t, salvar) {
+    raiz.dataset.tema = t;
+    $('meta[name="theme-color"]').setAttribute('content', t === 'claro' ? '#F8FAFC' : '#0F172A');
+    $('#tema').innerHTML = ic(t === 'claro' ? 'moon' : 'sun');
+    $('#tema').setAttribute('aria-label', t === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro');
+    if (salvar) { try { localStorage.setItem('louvor-tema', t); } catch (e) {} }
+  }
+
+  /* ---------- eventos ---------- */
+  const ACOES = {
+    'novo-culto': () => dlgCulto(null),
+    'editar-culto': (el) => { const c = dados.cultos.find((x) => x.id === el.dataset.id); if (c) dlgCulto(c); },
+    'duplicar-culto': (el) => duplicarCulto(el.dataset.id),
+    'excluir-culto': (el) => excluir('culto', el.dataset.id),
+    'novo-louvor': () => dlgLouvor(null),
+    'editar-louvor': (el) => { const l = dados.louvores.find((x) => x.id === el.dataset.id); if (l) dlgLouvor(l); },
+    'excluir-louvor': (el) => excluir('louvor', el.dataset.id),
+    // categoria rápida: tocar no que já está marcado tira a categoria
+    'cat': (el) => {
+      const l = dados.louvores.find((x) => x.id === el.dataset.id); if (!l) return;
+      if (l.categoria === el.dataset.cat) delete l.categoria; else l.categoria = el.dataset.cat;
+      mudou(); listaLouvores();
+      const b = $(`#lista-l [data-act="cat"][data-id="${CSS.escape(el.dataset.id)}"][data-cat="${el.dataset.cat}"]`);
+      if (b) b.focus();
+    },
+    'filtro-l': (el) => { filtroC = el.dataset.fil; listaLouvores(); },
+    'novo-evento': () => dlgEvento(null),
+    'editar-evento': (el) => { const x = dados.eventos.find((y) => y.id === el.dataset.id); if (x) dlgEvento(x); },
+    'excluir-evento': (el) => excluir('evento', el.dataset.id),
+    'fechar': () => pedirFechar(),
+    'excluir-dlg': () => excluir(tipo, ed && ed.id),
+    'add-pessoa': () => { ed.escala.push({ funcao: '', nome: '' }); redesenhar('.pessoa:last-of-type .in'); },
+    'tira-pessoa': (el) => { ed.escala.splice(+el.dataset.i, 1); redesenhar(); },
+    'funcoes-padrao': () => { ed.escala = PADRAO.map((f) => ({ funcao: f, nome: '' })); redesenhar('.pessoa:first-of-type .in:nth-child(2)'); },
+    'mus-sobe': (el) => { const i = +el.dataset.i; if (i > 0) { [ed.musicas[i - 1], ed.musicas[i]] = [ed.musicas[i], ed.musicas[i - 1]]; redesenhar(); } },
+    'mus-desce': (el) => { const i = +el.dataset.i; if (i < ed.musicas.length - 1) { [ed.musicas[i + 1], ed.musicas[i]] = [ed.musicas[i], ed.musicas[i + 1]]; redesenhar(); } },
+    'mus-tira': (el) => { ed.musicas.splice(+el.dataset.i, 1); redesenhar(); },
+    'achar-video': () => window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent((ed.nome + ' ' + ed.artista).trim()), '_blank', 'noopener'),
+    'achar-cifra': () => window.open('https://www.google.com/search?q=' + encodeURIComponent(('cifra ' + ed.nome + ' ' + ed.artista).trim()), '_blank', 'noopener'),
+    'testar-git': () => testarGit(),
+    'esquecer-token': () => { cfg.token = ''; salvarCfg(); render(); aviso('Token apagado deste aparelho.'); },
+    'apagar-tudo': () => {
+      if (!confirm('Apagar TODOS os louvores, cultos e eventos?\n\nO site só muda quando você tocar em Publicar. Antes disso, dá para voltar atrás em "Descartar alterações".')) return;
+      dados.louvores = []; dados.cultos = []; dados.eventos = [];
+      mudou(); render(); aviso('Tudo apagado. Toque em Publicar para esvaziar o site.');
+    },
+    'descartar': async () => {
+      if (!confirm('Descartar as alterações que ainda não foram publicadas?')) return;
+      try { localStorage.removeItem(K_RASC); } catch (e) {}
+      await carregar();
+      render(); aviso('Alterações descartadas.');
+    },
+    'baixar': () => baixar(),
+    'importar': () => { const f = $('#arquivo'); f.value = ''; f.click(); }
+  };
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-act]');
+    if (!el || !ACOES[el.dataset.act]) return;
+    ACOES[el.dataset.act](el);
+  });
+
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.id === 'busca-l') { filtroL = el.value; listaLouvores(); return; }
+    if (el.dataset.s) { dados.site[el.dataset.s] = el.value; $('#subtitulo').textContent = dados.site.nome || 'Ministério de Louvor'; mudou(); return; }
+    if (el.dataset.c) { cfgForm[el.dataset.c] = el.value; return; }
+    if (!ed) return;
+    if (el.dataset.f) ed[el.dataset.f] = el.value;
+    else if (el.dataset.e) { const [i, k] = el.dataset.e.split('.'); if (ed.escala[+i]) ed.escala[+i][k] = el.value; }
+    else if (el.dataset.t) setTomDia(+el.dataset.t, el.value);
+  });
+
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.id === 'add-mus' && ed && el.value) { ed.musicas.push(el.value); redesenhar(); }
+    if (el.id === 'arquivo') { const f = el.files && el.files[0]; el.value = ''; importar(f); }
+  });
+
+  // Enter não envia o formulário sem querer (no celular o teclado fecha)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('dialog input')) { e.preventDefault(); e.target.blur(); }
+  });
+
+  dlg.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!ed) return;
+    if (tipo === 'louvor') salvarLouvor(); else if (tipo === 'culto') salvarCulto(); else if (tipo === 'evento') salvarEvento();
+  });
+  let apertouNoFundo = false;   // só fecha se o toque começou e terminou fora do formulário
+  dlg.addEventListener('pointerdown', (e) => { apertouNoFundo = e.target === dlg; });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg && apertouNoFundo) pedirFechar(); apertouNoFundo = false; });
+  dlg.addEventListener('cancel', (e) => {
+    if (ed && JSON.stringify(ed) !== edInicial && !confirm('Descartar as alterações deste formulário?')) e.preventDefault();
+  });
+  dlg.addEventListener('close', () => { ed = null; tipo = ''; });
+
+  $('#publicar').addEventListener('click', publicar);
+  $('#tema').addEventListener('click', () => aplicarTema(raiz.dataset.tema === 'claro' ? 'escuro' : 'claro', true));
+  $$('.menu button').forEach((b) => {
+    b.insertAdjacentHTML('afterbegin', ic(b.dataset.icone));
+    b.addEventListener('click', () => trocarAba(b.dataset.aba));
+  });
+  window.addEventListener('hashchange', () => trocarAba(location.hash.slice(1), false));
+
+  /* ---------- início ---------- */
+  $('#ver-site').innerHTML = ic('external');
+  aplicarTema(raiz.dataset.tema === 'claro' ? 'claro' : 'escuro');
+  atualizarEstado();
+  carregar()
+    .catch((e) => { console.error(e); })
+    .then(() => { trocarAba(location.hash.slice(1), false); });
+})();
+</script>
+</body>
+</html>
