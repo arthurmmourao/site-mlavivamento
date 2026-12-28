@@ -25,6 +25,7 @@ try { var t = localStorage.getItem('louvor-tema'); if (t === 'claro' || t === 'e
   --ok-bg:rgba(34,197,94,.16); --ok-fg:#86EFAC;
   --aviso-bg:rgba(245,158,11,.16); --aviso-fg:#FCD34D;
   --perigo:#F87171;
+  --of:#2DD4BF; --of-bg:rgba(45,212,191,.14); --of-fg:#5EEAD4; --of-sub:#CBD5E1;
   --sombra:none;
   color-scheme:dark;
 }
@@ -40,6 +41,7 @@ try { var t = localStorage.getItem('louvor-tema'); if (t === 'claro' || t === 'e
   --ok-bg:rgba(22,163,74,.12); --ok-fg:#166534;
   --aviso-bg:rgba(245,158,11,.18); --aviso-fg:#92400E;
   --perigo:#B91C1C;
+  --of:#0D9488; --of-bg:rgba(13,148,136,.10); --of-fg:#115E59; --of-sub:#5A6B82;
   --sombra:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);
   color-scheme:light;
 }
@@ -163,6 +165,14 @@ details.ant>summary{cursor:pointer;font-size:13px;font-weight:700;letter-spacing
 .rep-acoes{display:flex;gap:4px}
 .rep-acoes .ib{width:34px;height:34px;border-radius:10px}
 .rep-acoes .ib .ic{width:16px;height:16px}
+/* música da oferta: a marca vale só dentro do culto */
+.rep.oferta{border-color:var(--of);background:var(--of-bg);box-shadow:inset 3px 0 0 var(--of)}
+.of-b{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:40px;padding:0 12px;border-radius:11px;border:1px solid var(--borda-forte);background:transparent;color:var(--suave);font-size:14px;font-weight:600}
+.of-b .ic{display:none;width:16px;height:16px}
+.of-b[aria-pressed="true"]{border-color:transparent;background:var(--of);color:#0F172A}
+.of-b[aria-pressed="true"] .ic{display:block}
+.item-info .sb.sb-of{color:var(--of-fg);font-weight:600}
+.rep.oferta .rep-info small:not(.alerta){color:var(--of-sub)}
 
 /* ajustes */
 .painel{background:var(--surface);border:1px solid var(--borda);border-radius:16px;box-shadow:var(--sombra);padding:16px;margin-bottom:14px}
@@ -265,7 +275,8 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
     fileup: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
-    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>'
   };
   const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 
@@ -378,6 +389,22 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   const sujo = () => assin(dados) !== baseAssin;
   baseAssin = assin(dados);   // o painel vazio do início não conta como "alterado"
 
+  // música da oferta: a marca fica no próprio item do repertório do culto ({ nome, oferta: true }) e só vale dentro da escala
+  const ehOferta = (m) => !!m && typeof m === 'object' && ['true', 'sim', '1'].includes(sem(m.oferta));
+  // repertório do culto: tira item vazio e deixa no máximo UMA música marcada como oferta (a primeira)
+  function normMusicas(v) {
+    let achou = false;
+    return (Array.isArray(v) ? v : [])
+      .filter((m) => (typeof m === 'string' && m.trim()) || (m && typeof m === 'object' && txt(m.nome).trim()))
+      .map((m) => {
+        if (!m || typeof m !== 'object' || !('oferta' in m)) return m;
+        const { oferta, ...resto } = m;
+        if (!achou && ehOferta(m)) { achou = true; return { ...resto, oferta: true }; }
+        // marca repetida ou sem valor: tira só a marca e, se sobrou apenas o nome, volta a ser texto simples
+        return Object.keys(resto).some((k) => k !== 'nome') ? resto : txt(resto.nome);
+      });
+  }
+
   function normalizar(d) {
     const o = d && typeof d === 'object' ? d : {};
     const objs = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
@@ -399,7 +426,7 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
       hora: horaInput(c.hora),
       titulo: txt(c.titulo),
       escala: objs(c.escala).map((p) => ({ ...p, funcao: txt(p.funcao), nome: txt(p.nome) })),
-      musicas: (Array.isArray(c.musicas) ? c.musicas : []).filter((m) => (typeof m === 'string' && m.trim()) || (m && typeof m === 'object' && txt(m.nome).trim()))
+      musicas: normMusicas(c.musicas)
     }));
     r.eventos = objs(o.eventos).map((e) => ({
       ...e,
@@ -608,6 +635,7 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
       : '<span class="tile" aria-hidden="true"><b>?</b><span>data</span></span>';
     const pessoas = c.escala.filter((p) => p.nome.trim()).length;
     const mus = c.musicas.length;
+    const ofer = c.musicas.find(ehOferta);
     const sub1 = d ? esc(diaCurto(d)) + (c.hora ? ' · ' + esc(horaTxt(c.hora)) : '') : '<span class="chip aviso">data inválida</span>';
     return `<article class="item">
       <button class="item-main" type="button" data-act="editar-culto" data-id="${esc(c.id)}">
@@ -616,6 +644,7 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
           <span class="nm">${esc(c.titulo || 'Culto')}</span>
           <span class="sb">${sub1}</span>
           <span class="sb"><span class="nw">${pessoas} ${pessoas === 1 ? 'pessoa' : 'pessoas'}</span> · <span class="nw">${mus} ${mus === 1 ? 'louvor' : 'louvores'}</span></span>
+          ${ofer ? `<span class="sb sb-of">Oferta: ${esc(nomeMus(ofer))}</span>` : ''}
         </span>
       </button>
       <div class="item-acoes">
@@ -895,13 +924,15 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
     const nome = nomeMus(m);
     const cad = achar(nome);
     const tomDia = typeof m === 'object' ? txt(m.tom) : '';
+    const of = ehOferta(m);
     const detalhe = cad ? esc([cad.artista, nomeCat(cad.categoria), cad.tom ? 'Tom ' + cad.tom : ''].filter(Boolean).join(' · ')) : '';
-    return `<li class="rep">
+    return `<li class="rep${of ? ' oferta' : ''}">
       <span class="num">${i + 1}</span>
       <div class="rep-info">
         <strong>${esc(cad ? cad.nome : nome)}</strong>
         ${cad ? (detalhe ? `<small>${detalhe}</small>` : '') : '<small class="alerta">Não está na lista de louvores (sem links)</small>'}
         <input class="in" data-t="${i}" value="${esc(tomDia)}" placeholder="Tom neste dia (opcional)" maxlength="6" autocomplete="off" aria-label="Tom neste dia">
+        <button type="button" class="of-b" data-act="mus-oferta" data-i="${i}" aria-pressed="${of}" aria-label="${esc((cad ? cad.nome : nome) + ': música da oferta')}">${ic('check')}Música da oferta</button>
       </div>
       <div class="rep-acoes">
         <button type="button" class="ib" data-act="mus-sobe" data-i="${i}" aria-label="Subir" ${i === 0 ? 'disabled' : ''}>${ic('up')}</button>
@@ -976,6 +1007,14 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
     const o = { ...m };
     if (v) o.tom = v; else delete o.tom;
     ed.musicas[i] = Object.keys(o).some((k) => k !== 'nome') ? o : o.nome;
+  }
+  // liga ou desliga a marca de oferta num item do repertório (sem deixar objeto só com o nome)
+  function marcaOferta(m, ligar) {
+    if (ehOferta(m) === ligar) return m;
+    const o = typeof m === 'string' ? { nome: m } : { ...m };
+    delete o.oferta;
+    if (ligar) o.oferta = true;
+    return Object.keys(o).some((k) => k !== 'nome') ? o : o.nome;
   }
 
   /* evento */
@@ -1089,6 +1128,14 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
     'mus-sobe': (el) => { const i = +el.dataset.i; if (i > 0) { [ed.musicas[i - 1], ed.musicas[i]] = [ed.musicas[i], ed.musicas[i - 1]]; redesenhar(); } },
     'mus-desce': (el) => { const i = +el.dataset.i; if (i < ed.musicas.length - 1) { [ed.musicas[i + 1], ed.musicas[i]] = [ed.musicas[i], ed.musicas[i + 1]]; redesenhar(); } },
     'mus-tira': (el) => { ed.musicas.splice(+el.dataset.i, 1); redesenhar(); },
+    // música da oferta: só uma por culto; tocar na que já está marcada tira a marca
+    'mus-oferta': (el) => {
+      const i = +el.dataset.i;
+      if (!ed || !ed.musicas[i]) return;
+      const ligar = !ehOferta(ed.musicas[i]);
+      ed.musicas = ed.musicas.map((m, k) => marcaOferta(m, ligar && k === i));
+      redesenhar(`[data-act="mus-oferta"][data-i="${i}"]`);
+    },
     'achar-video': () => window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent((ed.nome + ' ' + ed.artista).trim()), '_blank', 'noopener'),
     'achar-cifra': () => window.open('https://www.google.com/search?q=' + encodeURIComponent(('cifra ' + ed.nome + ' ' + ed.artista).trim()), '_blank', 'noopener'),
     'testar-git': () => testarGit(),

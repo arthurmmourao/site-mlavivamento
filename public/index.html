@@ -30,6 +30,7 @@ try { var t = localStorage.getItem('louvor-tema'); if (t === 'claro' || t === 'e
   --cifra-bg:rgba(245,158,11,.14); --cifra-fg:#FCD34D;
   --jub-bg:rgba(249,115,22,.18); --jub-fg:#FDBA74;
   --ado-bg:rgba(139,92,246,.22); --ado-fg:#C4B5FD;
+  --of:#2DD4BF; --of-bg:rgba(45,212,191,.16); --of-fg:#5EEAD4; --of-sub:#CBD5E1;
   --sombra:none;
   color-scheme:dark;
 }
@@ -45,6 +46,7 @@ try { var t = localStorage.getItem('louvor-tema'); if (t === 'claro' || t === 'e
   --cifra-bg:rgba(245,158,11,.18); --cifra-fg:#92400E;
   --jub-bg:rgba(249,115,22,.14); --jub-fg:#9A3412;
   --ado-bg:rgba(124,58,237,.10); --ado-fg:#6D28D9;
+  --of:#0D9488; --of-bg:rgba(13,148,136,.10); --of-fg:#115E59; --of-sub:#5A6B82;
   --sombra:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);
   color-scheme:light;
 }
@@ -97,6 +99,10 @@ a{color:inherit}
 .escala div:first-child{border-top:0}
 .escala dt{color:var(--suave);font-size:14px}
 .escala dd{margin:0;font-weight:600}
+/* música da oferta na escala: mesma identidade do repertório (verde-água + etiqueta "Oferta") */
+.escala div.of{margin:6px -10px 0;padding:11px 10px;border-radius:12px;background:var(--of-bg);box-shadow:inset 3px 0 0 var(--of);border-top-color:transparent}
+.escala div.of dt{color:var(--of-sub)}
+.escala .cat.oferta{display:inline-block;margin-left:2px;padding:1px 9px;border-radius:999px;background:var(--of-bg);color:var(--of-fg);font-size:11.5px;font-weight:700;line-height:1.55;vertical-align:1px;white-space:nowrap}
 
 /* músicas */
 .musicas{list-style:none;margin:0;padding:0}
@@ -111,6 +117,11 @@ a{color:inherit}
 .musica-info .cat{padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.55}
 .musica-info .cat.jubilo{background:var(--jub-bg);color:var(--jub-fg)}
 .musica-info .cat.adoracao{background:var(--ado-bg);color:var(--ado-fg)}
+.musica-info .cat.oferta{background:var(--of-bg);color:var(--of-fg)}
+/* música da oferta: destaque só dentro do repertório do culto */
+.musica.oferta{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;background:var(--of-bg);box-shadow:inset 3px 0 0 var(--of);border-top-color:transparent}
+.musica.oferta+.musica{border-top-color:transparent}
+.musica.oferta .musica-info .art{color:var(--of-sub)}
 .tom{flex:none;padding:3px 10px;border-radius:8px;background:var(--tom-bg);color:var(--tom-fg);font-size:12.5px;font-weight:700}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 0 38px}
 .lib .links{margin-left:0}
@@ -298,9 +309,16 @@ a{color:inherit}
     x.titulo ? `<span>${esc(x.titulo)}</span>` : ''
   ];
 
-  const corpoEscala = (x) => Array.isArray(x.escala) && x.escala.length
-    ? `<dl class="escala">${x.escala.map((p) => `<div><dt>${esc(p.funcao)}</dt><dd>${esc(p.nome)}</dd></div>`).join('')}</dl>`
-    : '<p class="nota">A escala deste dia ainda não foi definida.</p>';
+  // aba Escalas: as pessoas por função e, se houver, a música da oferta com a etiqueta "Oferta" ao lado do nome
+  const corpoEscala = (x) => {
+    const pessoas = Array.isArray(x.escala) ? x.escala : [];
+    const ofertas = ofertasDe(x);
+    const avisoVazio = '<p class="nota">A escala deste dia ainda não foi definida.</p>';
+    if (!pessoas.length && !ofertas.length) return avisoVazio;
+    const linhas = pessoas.map((p) => `<div><dt>${esc(p.funcao)}</dt><dd>${esc(p.nome)}</dd></div>`)
+      .concat(ofertas.map((m) => `<div class="of"><dt>Música</dt><dd>${esc(m.nome)} <span class="cat oferta">Oferta</span></dd></div>`));
+    return `${pessoas.length ? '' : avisoVazio}<dl class="escala">${linhas.join('')}</dl>`;
+  };
 
   const botao = (tipo, href, rotulo, icone) => href
     ? `<a class="btn ${tipo}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${ic(icone)}${rotulo}</a>`
@@ -313,14 +331,20 @@ a{color:inherit}
     return k === 'jubilo' ? 'jubilo' : k === 'adoracao' ? 'adoracao' : '';
   };
 
+  // música da oferta: no culto, o item do repertório vem como { nome, oferta: true } (só vale dentro da escala, nunca na lista geral)
+  const ehOferta = (m) => ['true', 'sim', '1'].includes(sem(m && m.oferta));
+  // as músicas marcadas como oferta num culto, já juntadas com o cadastro (normalmente é uma só)
+  const ofertasDe = (x) => (Array.isArray(x.musicas) ? x.musicas : []).filter(ehOferta).map((m) => resolver(m)).filter(Boolean);
+
   // uma linha de louvor (usada no repertório do culto e na lista geral)
   const linhaMusica = (m, num) => {
     const botoes = botao('ouvir', link(m.video), 'Ouvir', 'play') + botao('cifra', link(m.cifra), 'Cifra', 'file');
     const c = classe(m.categoria);
-    const sub = m.artista || c
-      ? `<div class="musica-sub">${m.artista ? `<span class="art">${esc(m.artista)}</span>` : ''}${c ? `<span class="cat ${c}">${NOME_CAT[c]}</span>` : ''}</div>`
+    const of = ehOferta(m);
+    const sub = m.artista || c || of
+      ? `<div class="musica-sub">${of ? '<span class="cat oferta">Oferta</span>' : ''}${m.artista ? `<span class="art">${esc(m.artista)}</span>` : ''}${c ? `<span class="cat ${c}">${NOME_CAT[c]}</span>` : ''}</div>`
       : '';
-    return `<li class="musica">
+    return `<li class="musica${of ? ' oferta' : ''}">
         <div class="musica-topo">
           ${num}
           <div class="musica-info"><strong>${esc(m.nome)}</strong>${sub}</div>
