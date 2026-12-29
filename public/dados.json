@@ -1119,6 +1119,14 @@
       "video": "https://youtu.be/YckFv7QYuEM?is=aKwsOvLSKen2Jc2R",
       "cifra": "https://www.cifraclub.com.br/sarah-beatriz/promessas-part-samuel-messias/",
       "categoria": "adoracao"
+    },
+    {
+      "id": "witc8u1",
+      "nome": "Deus de Promessas",
+      "artista": "Davi Sacer",
+      "tom": "",
+      "video": "https://youtu.be/meiqsELWxNs?is=ClfdIYLEm4zm8eZi",
+      "cifra": "https://www.cifraclub.com.br/davi-sacer/deus-de-promessas/?instrument=keyboard"
     }
   ],
   "cultos": [
@@ -1173,7 +1181,7 @@
         },
         "Reina Sobre Mim",
         {
-          "nome": "Promessas",
+          "nome": "Deus de Promessas",
           "oferta": true
         }
       ]
@@ -1188,7 +1196,7 @@
     }
   ],
   "eventos": [],
-  "atualizadoEm": "2026-12-29T23:10:39.080Z",
+  "atualizadoEm": "2026-12-29T23:12:58.426Z",
   "pessoas": [
     {
       "id": "e1v4wjl",
