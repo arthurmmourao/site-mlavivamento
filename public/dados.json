@@ -1,6 +1,6 @@
 {
   "site": {
-    "nome": "Ministério de Louvor",
+    "nome": "Ministério de Louvor Avivamento",
     "igreja": ""
   },
   "louvores": [
@@ -10,7 +10,8 @@
       "artista": "Cassiane",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l2",
@@ -27,7 +28,8 @@
       "artista": "Gabriel Guedes",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l4",
@@ -44,7 +46,8 @@
       "artista": "Gabriela Rocha",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l6",
@@ -52,7 +55,8 @@
       "artista": "Jullyane Souza",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l7",
@@ -60,7 +64,8 @@
       "artista": "Diante do Trono",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l8",
@@ -68,7 +73,8 @@
       "artista": "Quatro por Um",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l9",
@@ -76,7 +82,8 @@
       "artista": "Cultura do Céu",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l10",
@@ -84,23 +91,17 @@
       "artista": "Gabriela Rocha",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l11",
-      "nome": "Aumenta o Fogo (Nívea Soares)",
+      "nome": "Aumenta o Fogo",
       "artista": "Nívea Soares",
       "tom": "",
-      "video": "",
-      "cifra": ""
-    },
-    {
-      "id": "l12",
-      "nome": "Aumenta o Fogo (Mariana Valadão)",
-      "artista": "Mariana Valadão",
-      "tom": "",
-      "video": "",
-      "cifra": ""
+      "video": "https://youtu.be/wUinTr-1UB0?is=bpN0_JQ5487eq6Zk",
+      "cifra": "https://www.cifraclub.com.br/nivea-soares/aumenta-fogo/",
+      "categoria": "jubilo"
     },
     {
       "id": "l13",
@@ -117,7 +118,8 @@
       "artista": "Eyshila",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l15",
@@ -125,7 +127,8 @@
       "artista": "Paulo César Baruk",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l16",
@@ -143,7 +146,7 @@
       "tom": "",
       "video": "",
       "cifra": "",
-      "categoria": "adoracao"
+      "categoria": "jubilo"
     },
     {
       "id": "l18",
@@ -151,7 +154,8 @@
       "artista": "Gabriela Rocha",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l19",
@@ -159,7 +163,8 @@
       "artista": "Gabriela Rocha",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l20",
@@ -167,7 +172,8 @@
       "artista": "Thalles Roberto",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l21",
@@ -175,7 +181,8 @@
       "artista": "Sarah Oliveira",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l22",
@@ -192,7 +199,8 @@
       "artista": "Shirley Carvalhaes",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l24",
@@ -201,7 +209,7 @@
       "tom": "",
       "video": "",
       "cifra": "",
-      "categoria": "adoracao"
+      "categoria": "jubilo"
     },
     {
       "id": "l25",
@@ -209,7 +217,8 @@
       "artista": "Aline Barros",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l26",
@@ -217,7 +226,8 @@
       "artista": "Gabriela Rocha",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l27",
@@ -225,7 +235,8 @@
       "artista": "Fernandinho",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l28",
@@ -233,7 +244,8 @@
       "artista": "Valesca Mayssa",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l29",
@@ -241,7 +253,8 @@
       "artista": "Ademar Campos",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l30",
@@ -276,7 +289,8 @@
       "artista": "Fernandinho",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l34",
@@ -293,7 +307,8 @@
       "artista": "Aline Barros",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l36",
@@ -301,7 +316,8 @@
       "artista": "Júlia Vitória",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l37",
@@ -318,7 +334,8 @@
       "artista": "Marcus Salles",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l39",
@@ -335,7 +352,8 @@
       "artista": "Davi Sacer",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l41",
@@ -352,7 +370,8 @@
       "artista": "Eyshila",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l43",
@@ -360,7 +379,8 @@
       "artista": "Nívea Soares",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l44",
@@ -368,7 +388,8 @@
       "artista": "Fernandinho",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l45",
@@ -376,7 +397,8 @@
       "artista": "Ademar de Campos",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l46",
@@ -384,7 +406,8 @@
       "artista": "Felipe Rodrigues",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l47",
@@ -401,7 +424,8 @@
       "artista": "Fernandinho",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l49",
@@ -409,7 +433,8 @@
       "artista": "Mariana Valadão",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l50",
@@ -418,7 +443,7 @@
       "tom": "",
       "video": "",
       "cifra": "",
-      "categoria": "adoracao"
+      "categoria": "jubilo"
     },
     {
       "id": "l51",
@@ -428,14 +453,6 @@
       "video": "",
       "cifra": "",
       "categoria": "adoracao"
-    },
-    {
-      "id": "l52",
-      "nome": "Júbilo",
-      "artista": "Adoração",
-      "tom": "",
-      "video": "",
-      "cifra": ""
     },
     {
       "id": "l53",
@@ -461,7 +478,8 @@
       "artista": "Ministério Avivah",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l56",
@@ -478,7 +496,8 @@
       "artista": "Eli Soares",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l58",
@@ -486,7 +505,8 @@
       "artista": "Diante do Trono",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l59",
@@ -494,7 +514,8 @@
       "artista": "Gabriela Rocha",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l60",
@@ -511,7 +532,8 @@
       "artista": "Kleber Lucas",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l62",
@@ -520,7 +542,7 @@
       "tom": "",
       "video": "",
       "cifra": "",
-      "categoria": "adoracao"
+      "categoria": "jubilo"
     },
     {
       "id": "l63",
@@ -537,7 +559,8 @@
       "artista": "Renascer Praise",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l65",
@@ -545,7 +568,8 @@
       "artista": "Juliano Son",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l66",
@@ -562,7 +586,8 @@
       "artista": "Comunidade de Ninopólis",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l68",
@@ -570,7 +595,8 @@
       "artista": "Ludmila Ferber",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l69",
@@ -578,7 +604,8 @@
       "artista": "Alexsander Lucio",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l70",
@@ -586,7 +613,8 @@
       "artista": "Fernanda Brum",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l71",
@@ -594,7 +622,8 @@
       "artista": "Cassiane",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l72",
@@ -602,7 +631,8 @@
       "artista": "Eli Soares",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l73",
@@ -610,7 +640,8 @@
       "artista": "Marcos Góes",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l74",
@@ -636,7 +667,8 @@
       "artista": "Aline Barros",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l77",
@@ -644,7 +676,8 @@
       "artista": "Pr. Antônio Cirilo",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l78",
@@ -652,7 +685,8 @@
       "artista": "Harpa Cristã",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l79",
@@ -660,7 +694,8 @@
       "artista": "Nívea Soares",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l80",
@@ -677,7 +712,8 @@
       "artista": "Soraya Moraes",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l82",
@@ -703,7 +739,8 @@
       "artista": "Cia. Salt",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l85",
@@ -711,7 +748,8 @@
       "artista": "Daniel de Alencar",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l86",
@@ -737,7 +775,8 @@
       "artista": "Nívea Soares",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l89",
@@ -791,7 +830,7 @@
       "tom": "",
       "video": "",
       "cifra": "",
-      "categoria": "adoracao"
+      "categoria": "jubilo"
     },
     {
       "id": "l95",
@@ -809,7 +848,7 @@
       "tom": "",
       "video": "",
       "cifra": "",
-      "categoria": "adoracao"
+      "categoria": "jubilo"
     },
     {
       "id": "l97",
@@ -817,7 +856,8 @@
       "artista": "Trazendo a Arca",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l98",
@@ -825,7 +865,8 @@
       "artista": "Ministério Apascentar",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l99",
@@ -833,7 +874,8 @@
       "artista": "Harpa Cristã",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l100",
@@ -850,7 +892,8 @@
       "artista": "Aline Barros",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l102",
@@ -858,7 +901,8 @@
       "artista": "Elizeu Alves",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l103",
@@ -867,23 +911,16 @@
       "tom": "",
       "video": "",
       "cifra": "",
-      "categoria": "adoracao"
+      "categoria": "jubilo"
     },
     {
       "id": "l104",
-      "nome": "Te Louvarei (Davi Sacer)",
+      "nome": "Te Louvarei",
       "artista": "Davi Sacer",
       "tom": "",
       "video": "",
-      "cifra": ""
-    },
-    {
-      "id": "l105",
-      "nome": "Te Louvarei (Trazendo a Arca)",
-      "artista": "Trazendo a Arca",
-      "tom": "",
-      "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l106",
@@ -900,7 +937,8 @@
       "artista": "Nívea Soares",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l108",
@@ -908,7 +946,8 @@
       "artista": "Ministério Cristo Vivo",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l109",
@@ -916,7 +955,8 @@
       "artista": "Toque no Altar",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l110",
@@ -925,7 +965,7 @@
       "tom": "",
       "video": "",
       "cifra": "",
-      "categoria": "jubilo"
+      "categoria": "adoracao"
     },
     {
       "id": "l111",
@@ -933,7 +973,8 @@
       "artista": "Diante do Trono",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l112",
@@ -941,7 +982,8 @@
       "artista": "Eyshila",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l113",
@@ -949,7 +991,8 @@
       "artista": "Fred Arrais",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l114",
@@ -957,7 +1000,8 @@
       "artista": "Soraya Moraes",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l115",
@@ -965,7 +1009,8 @@
       "artista": "Júlia Vitória e Nívea Soares",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l116",
@@ -973,7 +1018,8 @@
       "artista": "Aline Barros",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l117",
@@ -990,7 +1036,8 @@
       "artista": "Aline Barros",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l119",
@@ -1007,7 +1054,8 @@
       "artista": "Fernandinho",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l121",
@@ -1015,7 +1063,8 @@
       "artista": "Jefferson e Suellen",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "adoracao"
     },
     {
       "id": "l122",
@@ -1042,7 +1091,7 @@
       "tom": "",
       "video": "",
       "cifra": "",
-      "categoria": "jubilo"
+      "categoria": "adoracao"
     },
     {
       "id": "l125",
@@ -1052,9 +1101,153 @@
       "video": "",
       "cifra": "",
       "categoria": "jubilo"
+    },
+    {
+      "id": "mhpeqxv",
+      "nome": "Eu Vou Viver Uma Virada",
+      "artista": "Toque no Altar",
+      "tom": "",
+      "video": "https://youtu.be/yRaTsNwe2ZA?is=7_mp8UVT55BpCdVN",
+      "cifra": "https://www.cifraclub.com.br/toque-no-altar/eu-vou-viver-uma-virada/",
+      "categoria": "jubilo"
+    },
+    {
+      "id": "wfezi02",
+      "nome": "Promessas",
+      "artista": "Sarah Beatriz",
+      "tom": "",
+      "video": "https://youtu.be/YckFv7QYuEM?is=aKwsOvLSKen2Jc2R",
+      "cifra": "https://www.cifraclub.com.br/sarah-beatriz/promessas-part-samuel-messias/"
     }
   ],
-  "cultos": [],
+  "cultos": [
+    {
+      "id": "vd64xcr",
+      "data": "2026-12-31",
+      "hora": "22:00",
+      "titulo": "Culto de Ano Novo",
+      "escala": [
+        {
+          "funcao": "Voz",
+          "nome": "Mourão"
+        },
+        {
+          "funcao": "Voz",
+          "nome": "Bianca"
+        },
+        {
+          "funcao": "Voz",
+          "nome": "Vinícius"
+        },
+        {
+          "funcao": "Teclado",
+          "nome": "Breno"
+        },
+        {
+          "funcao": "Guitarra",
+          "nome": "Felipe"
+        },
+        {
+          "funcao": "Baixo",
+          "nome": "Helton"
+        },
+        {
+          "funcao": "Bateria",
+          "nome": "Carlos"
+        }
+      ],
+      "musicas": [
+        "Eu Vou Viver Uma Virada",
+        "Tu És Bom",
+        "Reina Sobre Mim",
+        {
+          "nome": "Promessas",
+          "oferta": true
+        }
+      ]
+    },
+    {
+      "id": "cpb45x5",
+      "data": "2027-01-03",
+      "hora": "17:00",
+      "titulo": "Culto de Domingo",
+      "escala": [],
+      "musicas": []
+    }
+  ],
   "eventos": [],
-  "atualizadoEm": "2026-12-23T10:53:49.000Z"
+  "atualizadoEm": "2026-12-29T19:39:30.618Z",
+  "pessoas": [
+    {
+      "id": "e1v4wjl",
+      "nome": "Mourão",
+      "funcoes": [
+        "Voz",
+        "Projeção"
+      ]
+    },
+    {
+      "id": "qtknu3r",
+      "nome": "Bianca",
+      "funcoes": [
+        "Voz",
+        "Teclado"
+      ]
+    },
+    {
+      "id": "htf2lox",
+      "nome": "Vinícius",
+      "funcoes": [
+        "Voz",
+        "Violão"
+      ]
+    },
+    {
+      "id": "kqrnsix",
+      "nome": "Breno",
+      "funcoes": [
+        "Teclado",
+        "Baixo"
+      ]
+    },
+    {
+      "id": "p03cl8l",
+      "nome": "Felipe",
+      "funcoes": [
+        "Guitarra"
+      ]
+    },
+    {
+      "id": "gz65o52",
+      "nome": "Helton",
+      "funcoes": [
+        "Baixo"
+      ]
+    },
+    {
+      "id": "80mbf7n",
+      "nome": "Guilherme",
+      "funcoes": [
+        "Bateria",
+        "Som"
+      ]
+    },
+    {
+      "id": "8i90pmc",
+      "nome": "Nataly",
+      "funcoes": [
+        "Voz",
+        "Baixo",
+        "Som"
+      ]
+    },
+    {
+      "id": "tthjixo",
+      "nome": "Carlos",
+      "funcoes": [
+        "Bateria",
+        "Som"
+      ]
+    }
+  ]
 }
