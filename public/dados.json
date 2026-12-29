@@ -1167,7 +1167,10 @@
       ],
       "musicas": [
         "Eu Vou Viver Uma Virada",
-        "Tu És Bom",
+        {
+          "nome": "Tu És Bom",
+          "tom": "C"
+        },
         "Reina Sobre Mim",
         {
           "nome": "Promessas",
@@ -1185,7 +1188,7 @@
     }
   ],
   "eventos": [],
-  "atualizadoEm": "2026-12-29T22:25:13.545Z",
+  "atualizadoEm": "2026-12-29T22:25:25.220Z",
   "pessoas": [
     {
       "id": "e1v4wjl",
