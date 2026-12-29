@@ -9,8 +9,8 @@
       "nome": "500 Graus",
       "artista": "Cassiane",
       "tom": "",
-      "video": "",
-      "cifra": "",
+      "video": "https://youtu.be/XCHmSkoRW0I?si=wMlyt7jktAQIib7F",
+      "cifra": "https://www.cifraclub.com.br/cassiane/500-graus/",
       "categoria": "jubilo"
     },
     {
@@ -18,8 +18,8 @@
       "nome": "A Alegria do Senhor",
       "artista": "Fernandinho",
       "tom": "",
-      "video": "",
-      "cifra": "",
+      "video": "https://youtu.be/qTodDiF_8dI?si=UMwMB5yfb1OUUSPD",
+      "cifra": "https://www.cifraclub.com.br/fernandinho/a-alegria-do-senhor/",
       "categoria": "jubilo"
     },
     {
@@ -27,8 +27,8 @@
       "nome": "A Benção",
       "artista": "Gabriel Guedes",
       "tom": "",
-      "video": "",
-      "cifra": "",
+      "video": "https://youtu.be/v8gaG2ed01I?si=uUwJuvz1Yzu30J0i",
+      "cifra": "https://www.cifraclub.com.br/gabriel-guedes/a-bencao/",
       "categoria": "adoracao"
     },
     {
@@ -1176,7 +1176,7 @@
     }
   ],
   "eventos": [],
-  "atualizadoEm": "2026-12-29T19:39:30.618Z",
+  "atualizadoEm": "2026-12-29T19:47:14.688Z",
   "pessoas": [
     {
       "id": "e1v4wjl",
