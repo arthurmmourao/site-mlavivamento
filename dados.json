@@ -73,7 +73,8 @@
       "artista": "Quatro por Um",
       "tom": "",
       "video": "",
-      "cifra": ""
+      "cifra": "",
+      "categoria": "jubilo"
     },
     {
       "id": "l9",
@@ -1100,13 +1101,30 @@
       "video": "",
       "cifra": "",
       "categoria": "jubilo"
+    },
+    {
+      "id": "mhpeqxv",
+      "nome": "Eu Vou Viver Uma Virada",
+      "artista": "Toque no Altar",
+      "tom": "",
+      "video": "https://youtu.be/yRaTsNwe2ZA?is=7_mp8UVT55BpCdVN",
+      "cifra": "https://www.cifraclub.com.br/toque-no-altar/eu-vou-viver-uma-virada/",
+      "categoria": "jubilo"
+    },
+    {
+      "id": "wfezi02",
+      "nome": "Promessas",
+      "artista": "Sarah Beatriz",
+      "tom": "",
+      "video": "https://youtu.be/YckFv7QYuEM?is=aKwsOvLSKen2Jc2R",
+      "cifra": "https://www.cifraclub.com.br/sarah-beatriz/promessas-part-samuel-messias/"
     }
   ],
   "cultos": [
     {
       "id": "vd64xcr",
       "data": "2026-12-31",
-      "hora": "19:00",
+      "hora": "22:00",
       "titulo": "Culto de Ano Novo",
       "escala": [
         {
@@ -1135,17 +1153,22 @@
         },
         {
           "funcao": "Bateria",
-          "nome": "Guilherme"
+          "nome": "Carlos"
         }
       ],
       "musicas": [
+        "Eu Vou Viver Uma Virada",
         "Tu És Bom",
-        "Reina Sobre Mim"
+        "Reina Sobre Mim",
+        {
+          "nome": "Promessas",
+          "oferta": true
+        }
       ]
     }
   ],
   "eventos": [],
-  "atualizadoEm": "2026-12-29T19:22:12.886Z",
+  "atualizadoEm": "2026-12-29T19:30:28.715Z",
   "pessoas": [
     {
       "id": "e1v4wjl",
@@ -1207,6 +1230,14 @@
       "funcoes": [
         "Voz",
         "Baixo",
+        "Som"
+      ]
+    },
+    {
+      "id": "tthjixo",
+      "nome": "Carlos",
+      "funcoes": [
+        "Bateria",
         "Som"
       ]
     }
