@@ -174,6 +174,39 @@ details.ant>summary{cursor:pointer;font-size:13px;font-weight:700;letter-spacing
 .item-info .sb.sb-of{color:var(--of-fg);font-weight:600}
 .rep.oferta .rep-info small:not(.alerta){color:var(--of-sub)}
 
+/* campo com busca: a lista aparece embaixo do campo e vai filtrando enquanto se digita */
+.combo-campo{margin:0 0 14px}
+.combo-rot{display:block;margin:0 0 6px;font-size:13.5px;font-weight:600;color:var(--suave)}
+.combo-busca{position:relative}
+.combo-busca .ic{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--suave);pointer-events:none}
+.combo-busca input{display:block;width:100%;min-height:48px;padding:10px 12px 10px 42px;border-radius:12px;border:1px solid var(--borda-forte);background:var(--campo);color:var(--texto);font-size:16px;text-overflow:ellipsis}
+.combo-busca input::placeholder{color:var(--suave);opacity:.85}
+.combo-busca input:disabled{opacity:.65}
+/* a lista flutua sobre o formulário: abrir e fechar não empurra nada (senão o toque seguinte cairia em outro lugar) */
+.combo-l{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:4px;max-height:min(46vh,340px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--borda-forte);border-radius:12px;background:var(--campo);box-shadow:0 10px 28px rgba(2,6,23,.28)}
+.combo-o{display:block;min-height:46px;padding:7px 10px;border-radius:9px;cursor:pointer}
+.combo-o[aria-selected="true"]{background:var(--badge-bg);box-shadow:inset 3px 0 0 var(--laranja)}
+.combo-n{display:block;font-size:15.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.combo-d{display:block;margin-top:1px;font-size:13px;line-height:1.35;color:var(--suave)}
+.combo-gr{padding:8px 10px 4px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--suave)}
+.combo-vazio{padding:12px 10px;font-size:14.5px;color:var(--suave)}
+.combo-ok{margin:8px 0 0;font-size:13.5px;font-weight:600;color:var(--ok-fg)}
+.pessoa{position:relative}
+.pessoa .combo-l{top:calc(100% + 2px)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* cadastro de pessoas: funções em botões de marcar */
+.fn-grupo{margin:0 0 12px}
+.fn-grupo>b{display:block;margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--suave)}
+.fn-l{display:flex;flex-wrap:wrap;gap:8px}
+.fn-b{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--borda-forte);background:transparent;color:var(--texto);font-size:14.5px;font-weight:600}
+.fn-b .ic{display:none;width:16px;height:16px}
+.fn-b[aria-pressed="true"]{border-color:transparent;background:var(--laranja);color:#0F172A}
+.fn-b[aria-pressed="true"] .ic{display:block}
+.fn-novo{display:flex;gap:8px}
+.fn-novo input{flex:1 1 0;width:auto;min-width:0}
+.fn-novo .b{flex:none}
+
 /* ajustes */
 .painel{background:var(--surface);border:1px solid var(--borda);border-radius:16px;box-shadow:var(--sombra);padding:16px;margin-bottom:14px}
 .painel h3{margin:0 0 4px;font-size:17px}
@@ -209,7 +242,7 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
 
 /* menu inferior */
 .menu{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--topo-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--borda);padding-bottom:env(safe-area-inset-bottom,0px)}
-.menu-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.menu-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .menu button{position:relative;background:none;border:0;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 10px;font-size:12px;font-weight:600}
 .menu .ic{width:22px;height:22px}
 .menu button[aria-current="page"]{color:var(--acento)}
@@ -244,6 +277,7 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   <div class="menu-in">
     <button type="button" data-aba="cultos" data-icone="users"><span>Cultos</span></button>
     <button type="button" data-aba="louvores" data-icone="music"><span>Louvores</span></button>
+    <button type="button" data-aba="pessoas" data-icone="user"><span>Pessoas</span></button>
     <button type="button" data-aba="eventos" data-icone="calendar"><span>Eventos</span></button>
     <button type="button" data-aba="ajustes" data-icone="settings"><span>Ajustes</span></button>
   </div>
@@ -260,6 +294,7 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   /* ---------- ícones (traço simples, estilo Lucide) ---------- */
   const P = {
     users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
     calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
     settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
@@ -350,6 +385,11 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
     return isoData(d);
   }
   const porNome = (a, b) => txt(a.nome).localeCompare(txt(b.nome), 'pt-BR', { sensitivity: 'base' });
+  // busca por digitação: cada pedaço digitado precisa aparecer no texto (sem ligar para acento, maiúscula ou espaço)
+  const pedacos = (q) => sem(q).split(' ').filter(Boolean);
+  const contem = (texto, ps) => { const a = sem(texto); return ps.every((p) => a.includes(p)); };
+  // 0 = o texto começa com o que foi digitado, 1 = alguma palavra começa, 2 = só contém
+  const nota = (texto, q) => { const a = sem(texto); return a.startsWith(q) ? 0 : (' ' + a).includes(' ' + q) ? 1 : 2; };
   const porData = (a, b) => {
     const da = lerData(a.data), db = lerData(b.data);
     return (da ? da.getTime() : 0) - (db ? db.getTime() : 0) || minutos(a.hora) - minutos(b.hora);
@@ -358,17 +398,26 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   /* ---------- estado ---------- */
   const K_CFG = 'louvor-admin-cfg', K_RASC = 'louvor-admin-rascunho';
   const API = 'https://api.github.com';
-  const FUNCOES = ['Ministro', 'Backing', 'Voz', 'Teclado', 'Violão', 'Guitarra', 'Baixo', 'Bateria', 'Som', 'Projeção', 'Transmissão'];
+  // funções da equipe, agrupadas como o ministério fala: quem canta, quem toca e a parte técnica
+  const GRUPOS_FN = [
+    { t: 'Canta', f: ['Ministro', 'Backing', 'Voz'] },
+    { t: 'Toca', f: ['Teclado', 'Violão', 'Guitarra', 'Baixo', 'Bateria'] },
+    { t: 'Equipe técnica', f: ['Som', 'Projeção', 'Transmissão'] }
+  ];
+  const FUNCOES = GRUPOS_FN.flatMap((g) => g.f);
   const PADRAO = ['Ministro', 'Backing', 'Teclado', 'Violão', 'Guitarra', 'Baixo', 'Bateria', 'Som', 'Projeção'];
   const EXEMPLO = {"site":{"nome":"Ministério de Louvor","igreja":""},"louvores":[{"id":"l1","nome":"Ousado Amor","artista":"Isaías Saad","tom":"G","video":"https://www.youtube.com/results?search_query=ousado+amor+isaias+saad","cifra":"https://www.google.com/search?q=cifra+ousado+amor+isaias+saad"},{"id":"l2","nome":"Lugar Secreto","artista":"Gabriela Rocha","tom":"A","video":"https://www.youtube.com/results?search_query=lugar+secreto+gabriela+rocha","cifra":"https://www.google.com/search?q=cifra+lugar+secreto+gabriela+rocha"},{"id":"l3","nome":"Raridade","artista":"Anderson Freire","tom":"D","video":"https://www.youtube.com/results?search_query=raridade+anderson+freire","cifra":""},{"id":"l4","nome":"Faz Chover","artista":"Fernandinho","tom":"E","video":"https://www.youtube.com/results?search_query=faz+chover+fernandinho","cifra":"https://www.google.com/search?q=cifra+faz+chover+fernandinho"},{"id":"l5","nome":"Galileu","artista":"Fernandinho","tom":"C","video":"https://www.youtube.com/results?search_query=galileu+fernandinho","cifra":"https://www.google.com/search?q=cifra+galileu+fernandinho"},{"id":"l6","nome":"Grande é o Senhor","artista":"Adhemar de Campos","tom":"Bb","video":"https://www.youtube.com/results?search_query=grande+e+o+senhor+adhemar+de+campos","cifra":"https://www.google.com/search?q=cifra+grande+e+o+senhor+adhemar+de+campos"},{"id":"l7","nome":"Santo Espírito","artista":"Laura Souguellis","tom":"D","video":"https://www.youtube.com/results?search_query=santo+espirito+laura+souguellis","cifra":"https://www.google.com/search?q=cifra+santo+espirito+laura+souguellis"},{"id":"l8","nome":"Ninguém Explica Deus","artista":"Preto no Branco","tom":"","video":"https://www.youtube.com/results?search_query=ninguem+explica+deus+preto+no+branco","cifra":"https://www.google.com/search?q=cifra+ninguem+explica+deus+preto+no+branco"}],"cultos":[{"id":"c1","data":"2026-12-27","hora":"19:00","titulo":"Culto de Domingo","escala":[{"funcao":"Ministro","nome":"Juliana"},{"funcao":"Backing","nome":"Pedro e Ana"},{"funcao":"Teclado","nome":"Rafael"},{"funcao":"Violão","nome":"Lucas"},{"funcao":"Guitarra","nome":"Thiago"},{"funcao":"Baixo","nome":"Bruno"},{"funcao":"Bateria","nome":"Diego"},{"funcao":"Som","nome":"Carlos"},{"funcao":"Projeção","nome":"Mariana"}],"musicas":["Ousado Amor","Lugar Secreto","Raridade","Faz Chover"]},{"id":"c2","data":"2027-01-03","hora":"19:00","titulo":"Culto de Domingo","escala":[{"funcao":"Ministro","nome":"Pedro"},{"funcao":"Backing","nome":"Juliana e Ana"},{"funcao":"Teclado","nome":"Rafael"},{"funcao":"Violão","nome":"Lucas"},{"funcao":"Baixo","nome":"Bruno"},{"funcao":"Bateria","nome":"Diego"},{"funcao":"Som","nome":"Carlos"},{"funcao":"Projeção","nome":"Mariana"}],"musicas":["Galileu","Grande é o Senhor","Ousado Amor"]},{"id":"c3","data":"2027-01-10","hora":"19:00","titulo":"Culto de Domingo","escala":[{"funcao":"Ministro","nome":"Juliana"},{"funcao":"Backing","nome":"Pedro e Ana"},{"funcao":"Teclado","nome":"Rafael"},{"funcao":"Guitarra","nome":"Thiago"},{"funcao":"Baixo","nome":"Bruno"},{"funcao":"Bateria","nome":"Diego"},{"funcao":"Som","nome":"Carlos"},{"funcao":"Projeção","nome":"Mariana"}],"musicas":["Raridade","Santo Espírito",{"nome":"Lugar Secreto","tom":"B"}]}],"eventos":[{"id":"e1","data":"2026-12-31","hora":"22:00","titulo":"Culto de Virada de Ano","local":"Templo Sede","descricao":"Noite de gratidão e oração para começar o ano na presença de Deus. Escala especial: todo o ministério."},{"id":"e2","data":"2027-01-16","hora":"15:00","titulo":"Ensaio geral do ministério","local":"Sala de Música","descricao":"Ensaio com toda a equipe para o repertório do mês. Traga seu instrumento e a pasta de cifras."},{"id":"e3","data":"2027-01-30","hora":"19:30","titulo":"Noite de Louvor e Adoração","local":"Templo Sede","descricao":"Culto especial só de louvor, aberto à família. Passagem de som às 17h."}]};
 
-  let dados = { site: { nome: 'Ministério de Louvor', igreja: '' }, louvores: [], cultos: [], eventos: [] };
+  let dados = { site: { nome: 'Ministério de Louvor', igreja: '' }, louvores: [], cultos: [], eventos: [], pessoas: [] };
   let baseAssin = '';             // "assinatura" da última versão carregada/publicada
   let veioDoGit = false;          // os dados abertos são os que estão publicados no GitHub
   let aba = 'cultos';
   let filtroL = '';
   let filtroC = '';               // filtro ativo da lista de louvores (ver FILTROS)
+  let filtroP = '';               // busca na lista de pessoas
   let ocupado = false;
+  let cb = null;                  // lista de busca aberta agora: { el, ul, itens, ativo }
+  let ultimoAdd = '';             // último louvor adicionado ao repertório pela busca (confirmação embaixo do campo)
   let cfg = lerCfg();          // publicação guardada neste aparelho
   let cfgForm = { ...cfg };    // o que está digitado na tela de ajustes
   let ed = null, tipo = '', edInicial = '';   // item aberto no formulário
@@ -405,6 +454,31 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
       });
   }
 
+  // funções de uma pessoa: aceita lista ou texto separado por vírgula; tira repetidas e usa a grafia padrão quando existe
+  function normFuncoes(v) {
+    const lista = Array.isArray(v) ? v : txt(v).split(/[,;]/);
+    const vistos = new Set();
+    return lista.map((f) => txt(f).trim().replace(/\s+/g, ' ')).filter((f) => {
+      const k = sem(f);
+      if (!k || vistos.has(k)) return false;
+      vistos.add(k);
+      return true;
+    }).map((f) => FUNCOES.find((x) => sem(x) === sem(f)) || f);
+  }
+  // lista de pessoas: sem nome não entra; nome repetido (sem ligar para acento/maiúscula) vira uma pessoa só
+  function normPessoas(v) {
+    const por = new Map();
+    (Array.isArray(v) ? v : []).forEach((p) => {
+      if (!p || typeof p !== 'object') return;
+      const nome = txt(p.nome).trim().replace(/\s+/g, ' ');
+      if (!nome) return;
+      const k = sem(nome), fn = normFuncoes(p.funcoes), antes = por.get(k);
+      if (antes) antes.funcoes = normFuncoes([...antes.funcoes, ...fn]);
+      else por.set(k, { ...p, id: p.id || novoId(), nome, funcoes: fn });
+    });
+    return [...por.values()];
+  }
+
   function normalizar(d) {
     const o = d && typeof d === 'object' ? d : {};
     const objs = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
@@ -435,12 +509,26 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
       hora: horaInput(e.hora),
       titulo: txt(e.titulo), local: txt(e.local), descricao: txt(e.descricao)
     }));
+    r.pessoas = normPessoas(o.pessoas);
     return r;
   }
 
   const nomeMus = (m) => (typeof m === 'string' ? m : txt(m && m.nome));
   const achar = (nome) => dados.louvores.find((l) => sem(l.nome) === sem(nome));
   const usos = (nome) => dados.cultos.filter((c) => c.musicas.some((m) => sem(nomeMus(m)) === sem(nome))).length;
+  const usosPessoa = (nome) => dados.cultos.filter((c) => c.escala.some((p) => sem(p.nome) === sem(nome))).length;
+  const ordemFn = (f) => { const i = FUNCOES.findIndex((x) => sem(x) === sem(f)); return i < 0 ? 999 : i; };
+  // funções na ordem do ministério (canta, toca, técnica); as de fora da lista vão depois, em ordem alfabética
+  const ordenarFuncoes = (lista) => normFuncoes(lista).sort((a, b) => ordemFn(a) - ordemFn(b) || a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+  // vocabulário de funções: as padrão, as já cadastradas nas pessoas e as que já apareceram nas escalas
+  function funcoesConhecidas() {
+    const vistos = new Set(), r = [];
+    const add = (f) => { f = txt(f).trim().replace(/\s+/g, ' '); const k = sem(f); if (k && !vistos.has(k)) { vistos.add(k); r.push(f); } };
+    FUNCOES.forEach(add);
+    dados.pessoas.forEach((p) => p.funcoes.forEach(add));
+    dados.cultos.forEach((c) => c.escala.forEach((p) => add(p.funcao)));
+    return r;
+  }
 
   /* ---------- rascunho (fica só neste aparelho até publicar) ---------- */
   function salvarRascunho() {
@@ -746,6 +834,53 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
       ${ant.length ? `<details class="ant"><summary>Anteriores (${ant.length})</summary>${ant.map((e) => cardEvento(e, false)).join('')}</details>` : ''}`;
   }
 
+  /* pessoas */
+  // nomes que já aparecem nas escalas, com as funções em que apareceram (separa "Pedro e Ana" em dois nomes)
+  function nomesDasEscalas() {
+    const por = new Map();
+    dados.cultos.forEach((c) => c.escala.forEach((p) => {
+      txt(p.nome).split(/\s*[,;\/+&]\s*|\s+e\s+/i).map((n) => n.trim()).filter(Boolean).forEach((n) => {
+        const k = sem(n);
+        if (!por.has(k)) por.set(k, { nome: n, funcoes: [] });
+        if (txt(p.funcao).trim()) por.get(k).funcoes.push(p.funcao);
+      });
+    }));
+    return [...por.values()].map((x) => ({ nome: x.nome, funcoes: ordenarFuncoes(x.funcoes) }));
+  }
+
+  function cardPessoa(p) {
+    return `<article class="item">
+      <button class="item-main" type="button" data-act="editar-pessoa" data-id="${esc(p.id)}">
+        <span class="item-info">
+          <span class="nm">${esc(p.nome)}</span>
+          <span class="chips">${p.funcoes.length ? p.funcoes.map((f) => `<span class="chip">${esc(f)}</span>`).join('') : '<span class="chip aviso">sem função</span>'}</span>
+        </span>
+      </button>
+      <div class="item-acoes">
+        <button class="ib perigo" type="button" data-act="excluir-pessoa" data-id="${esc(p.id)}" aria-label="Excluir ${esc(p.nome)}" title="Excluir">${ic('trash')}</button>
+      </div>
+    </article>`;
+  }
+
+  function viewPessoas() {
+    return `<div class="sec-topo"><h2>Pessoas</h2><button type="button" class="b btn-p peq" data-act="nova-pessoa">${ic('plus')}Nova pessoa</button></div>
+      <div class="busca">${ic('search')}<input id="busca-p" type="search" placeholder="Buscar por nome ou função" value="${esc(filtroP)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar pessoa por nome ou função"></div>
+      <p class="contagem" id="cont-p"></p>
+      <div id="lista-p"></div>`;
+  }
+  function listaPessoas() {
+    const ps = pedacos(filtroP);
+    const todos = [...dados.pessoas].sort(porNome);
+    const achados = ps.length ? todos.filter((p) => contem(p.nome + ' ' + p.funcoes.join(' '), ps)) : todos;
+    const pal = todos.length === 1 ? 'pessoa' : 'pessoas';
+    $('#cont-p').textContent = !todos.length ? '' : ps.length ? `${achados.length} de ${todos.length} ${pal}` : `${todos.length} ${pal}`;
+    const nomes = todos.length ? 0 : nomesDasEscalas().length;
+    $('#lista-p').innerHTML = !todos.length
+      ? `<div class="vazio">${ic('users')}<p>Nenhuma pessoa cadastrada. Cadastre quem canta e quem toca para escolher o nome na escala em vez de digitar.</p>${nomes ? `<button type="button" class="b btn-s mt" data-act="pessoas-das-escalas">Criar a lista com os nomes das escalas (${nomes})</button>` : ''}</div>`
+      : achados.length ? achados.map(cardPessoa).join('')
+        : `<div class="vazio">${ic('search')}<p>Nenhuma pessoa encontrada.</p></div>`;
+  }
+
   function viewAjustes() {
     cfgForm = { ...cfg };
     return `<div class="sec-topo"><h2>Ajustes</h2></div>
@@ -802,13 +937,14 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   function render() {
     $$('.menu button').forEach((b) => b.setAttribute('aria-current', b.dataset.aba === aba ? 'page' : 'false'));
     $('#subtitulo').textContent = dados.site.nome || 'Ministério de Louvor';
-    const v = { cultos: viewCultos, louvores: viewLouvores, eventos: viewEventos, ajustes: viewAjustes }[aba] || viewCultos;
+    const v = { cultos: viewCultos, louvores: viewLouvores, pessoas: viewPessoas, eventos: viewEventos, ajustes: viewAjustes }[aba] || viewCultos;
     $('#pagina').innerHTML = v();
     if (aba === 'louvores') listaLouvores();
+    if (aba === 'pessoas') listaPessoas();
     atualizarEstado();
   }
 
-  const ABAS = ['cultos', 'louvores', 'eventos', 'ajustes'];
+  const ABAS = ['cultos', 'louvores', 'pessoas', 'eventos', 'ajustes'];
   function trocarAba(a, mudarEndereco = true) {
     aba = ABAS.includes(a) ? a : 'cultos';
     if (mudarEndereco) { try { history.replaceState(null, '', '#' + aba); } catch (e) {} }
@@ -820,9 +956,12 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   const dlg = $('#dlg');
 
   function abrirDlg(titulo, comExcluir) {
+    ultimoAdd = '';
+    comboFechar();
     dlg.innerHTML = `<form class="dlg" id="dform" novalidate>
       <div class="dlg-topo"><h2 id="dlg-titulo">${esc(titulo)}</h2><button class="ib" type="button" data-act="fechar" aria-label="Fechar">${ic('x')}</button></div>
       <div class="dlg-corpo"></div>
+      <div class="sr" id="cb-st" role="status" aria-live="polite"></div>
       <div class="dlg-pe">
         ${comExcluir ? '<button type="button" class="b btn-d" data-act="excluir-dlg">Excluir</button>' : ''}
         <button type="submit" class="b btn-p">Salvar</button>
@@ -837,8 +976,9 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   function redesenhar(foco) {
     const corpo = $('.dlg-corpo', dlg);
     if (!corpo) return;
+    comboFechar();
     const y = corpo.scrollTop;
-    corpo.innerHTML = tipo === 'culto' ? htmlCulto() : tipo === 'louvor' ? htmlLouvor() : htmlEvento();
+    corpo.innerHTML = tipo === 'culto' ? htmlCulto() : tipo === 'louvor' ? htmlLouvor() : tipo === 'pessoa' ? htmlPessoa() : htmlEvento();
     corpo.scrollTop = y;
     if (foco) { const el = $(foco, dlg); if (el) el.focus(); }
   }
@@ -851,7 +991,7 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
     $('.dlg-corpo', dlg).scrollTop = 0;
   }
 
-  function fecharDlg() { ed = null; tipo = ''; if (dlg.open) dlg.close(); }
+  function fecharDlg() { comboFechar(); ed = null; tipo = ''; if (dlg.open) dlg.close(); }
   function pedirFechar() {
     if (ed && JSON.stringify(ed) !== edInicial && !confirm('Descartar as alterações deste formulário?')) return;
     fecharDlg();
@@ -913,11 +1053,15 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   }
 
   /* culto */
+  // com pessoas cadastradas, o campo do nome vira um campo com lista (continua aceitando qualquer nome digitado)
   function pessoaHtml(p, i) {
+    const lista = dados.pessoas.length > 0;
+    const combo = lista ? ` data-combo="pessoa" data-i="${i}" role="combobox" aria-expanded="false" aria-controls="cbl-p${i}" aria-autocomplete="list"` : '';
     return `<div class="pessoa">
-      <input class="in" list="funcoes" data-e="${i}.funcao" value="${esc(p.funcao)}" placeholder="Função" autocomplete="off">
-      <input class="in" data-e="${i}.nome" value="${esc(p.nome)}" placeholder="Nome" autocomplete="off">
+      <input class="in" list="funcoes" data-e="${i}.funcao" value="${esc(p.funcao)}" placeholder="Função" aria-label="Função" autocomplete="off">
+      <input class="in" data-e="${i}.nome" value="${esc(p.nome)}" placeholder="Nome" aria-label="Nome" autocomplete="off"${combo}>
       <button type="button" class="ib" data-act="tira-pessoa" data-i="${i}" aria-label="Remover pessoa">${ic('x')}</button>
+      ${lista ? `<ul class="combo-l" id="cbl-p${i}" role="listbox" aria-label="Pessoas cadastradas" hidden></ul>` : ''}
     </div>`;
   }
   function repHtml(m, i, ultimo) {
@@ -954,8 +1098,9 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   }
   function htmlCulto() {
     const usados = new Set(ed.musicas.map((m) => sem(nomeMus(m))));
-    const opcoes = [...dados.louvores].sort(porNome).filter((l) => !usados.has(sem(l.nome)));
-    const vazioMsg = opcoes.length ? 'Escolha um louvor...' : (dados.louvores.length ? 'Todos os louvores já estão no repertório' : 'Cadastre os louvores na aba Louvores');
+    const livres = dados.louvores.filter((l) => !usados.has(sem(l.nome))).length;
+    const semLista = !livres ? (dados.louvores.length ? 'Todos os louvores já estão no repertório.' : 'Cadastre os louvores na aba Louvores.') : '';
+    const okAdd = ultimoAdd && usados.has(sem(ultimoAdd)) ? `<p class="combo-ok">Adicionado ao repertório: ${esc(ultimoAdd)}</p>` : '';
     return `<p class="erro" id="erro" hidden></p>
       <div class="linha2">
         <label class="campo"><span>Data</span><input type="date" data-f="data" value="${esc(ed.data)}"></label>
@@ -969,14 +1114,19 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
         <button type="button" class="b btn-s peq" data-act="add-pessoa">${ic('plus')}Adicionar pessoa</button>
         ${ed.escala.length ? '' : '<button type="button" class="b btn-s peq" data-act="funcoes-padrao">Usar funções padrão</button>'}
       </div>
-      <datalist id="funcoes">${FUNCOES.map((f) => `<option value="${esc(f)}"></option>`).join('')}</datalist>
+      <datalist id="funcoes">${funcoesConhecidas().map((f) => `<option value="${esc(f)}"></option>`).join('')}</datalist>
 
       <h3 class="sub-h">Repertório</h3>
+      <div class="combo-campo">
+        <label class="combo-rot" for="add-mus">Adicionar louvor</label>
+        <div class="combo-busca">${ic('search')}<input id="add-mus" type="text" data-combo="musica" role="combobox" aria-expanded="false" aria-controls="cbl-mus" aria-autocomplete="list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${livres ? 'Digite o nome ou toque aqui' : 'Nenhum louvor para adicionar'}"${livres ? '' : ' disabled'}>
+          <ul class="combo-l" id="cbl-mus" role="listbox" aria-label="Louvores" hidden></ul>
+        </div>
+        ${semLista ? `<p class="dica">${esc(semLista)}</p>` : ''}
+        ${okAdd}
+      </div>
       ${resumoRep()}
-      ${ed.musicas.length ? `<ol class="rep-l">${ed.musicas.map((m, i) => repHtml(m, i, i === ed.musicas.length - 1)).join('')}</ol>` : '<p class="dica" style="margin:0 0 12px">Nenhum louvor no repertório ainda.</p>'}
-      <label class="campo"><span>Adicionar louvor</span>
-        <select id="add-mus"><option value="">${esc(vazioMsg)}</option>${opcoes.map((l) => `<option value="${esc(l.nome)}">${esc(l.nome)}${l.artista ? ' - ' + esc(l.artista) : ''}</option>`).join('')}</select>
-      </label>`;
+      ${ed.musicas.length ? `<ol class="rep-l">${ed.musicas.map((m, i) => repHtml(m, i, i === ed.musicas.length - 1)).join('')}</ol>` : '<p class="dica" style="margin:0 0 12px">Nenhum louvor no repertório ainda.</p>'}`;
   }
   function dlgCulto(c, comoNovo = !c) {
     tipo = 'culto';
@@ -1015,6 +1165,64 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
     delete o.oferta;
     if (ligar) o.oferta = true;
     return Object.keys(o).some((k) => k !== 'nome') ? o : o.nome;
+  }
+
+  /* pessoa */
+  function htmlPessoa() {
+    const sel = new Set(ed.funcoes.map(sem));
+    const padrao = new Set(FUNCOES.map(sem));
+    const chip = (f) => `<button type="button" class="fn-b" data-act="pes-fn" data-fn="${esc(f)}" aria-pressed="${sel.has(sem(f))}">${ic('check')}${esc(f)}</button>`;
+    const outras = [];
+    [...funcoesConhecidas(), ...ed.funcoes].forEach((f) => { if (!padrao.has(sem(f)) && !outras.some((o) => sem(o) === sem(f))) outras.push(f); });
+    const grupos = GRUPOS_FN.concat(outras.length ? [{ t: 'Outras', f: outras }] : []);
+    return `<p class="erro" id="erro" hidden></p>
+      <label class="campo"><span>Nome</span><input data-f="nome" value="${esc(ed.nome)}" autocomplete="off" maxlength="60" placeholder="Ex.: Breno"></label>
+      <div class="campo" role="group" aria-labelledby="rot-fn">
+        <span id="rot-fn">O que faz (toque em todas que valem)</span>
+        ${grupos.map((g) => `<div class="fn-grupo"><b>${esc(g.t)}</b><div class="fn-l">${g.f.map(chip).join('')}</div></div>`).join('')}
+      </div>
+      <div class="campo">
+        <span id="rot-nf">Outra função (opcional)</span>
+        <div class="fn-novo"><input data-f="novaFuncao" value="${esc(ed.novaFuncao)}" aria-labelledby="rot-nf" placeholder="Ex.: Violino" maxlength="30" autocomplete="off"><button type="button" class="b btn-s" data-act="pes-add-fn">Adicionar</button></div>
+      </div>
+      <p class="dica">A mesma pessoa pode cantar e tocar, ou tocar mais de um instrumento. Na escala, quem faz a função escolhida aparece primeiro na lista.</p>`;
+  }
+  function dlgPessoa(p) {
+    tipo = 'pessoa';
+    ed = p ? { novaFuncao: '', ...clonar(p) } : { id: novoId(), nome: '', funcoes: [], novaFuncao: '' };
+    abrirDlg(p ? 'Editar pessoa' : 'Nova pessoa', !!p);
+  }
+  // a função escrita no campo "Outra função" entra na lista da pessoa (usa a grafia que já existe, se houver)
+  function adicionarFuncao(viaTeclado) {
+    if (!ed || tipo !== 'pessoa') return;
+    const bruto = txt(ed.novaFuncao).trim().replace(/\s+/g, ' ');
+    if (!bruto) return erroDlg('Escreva a função antes de tocar em Adicionar.');
+    const f = funcoesConhecidas().find((x) => sem(x) === sem(bruto)) || bruto;
+    if (!ed.funcoes.some((x) => sem(x) === sem(f))) ed.funcoes.push(f);
+    ed.novaFuncao = '';
+    redesenhar(viaTeclado ? '[data-f=novaFuncao]' : '[data-act=pes-add-fn]');
+  }
+  function salvarPessoa() {
+    const nome = txt(ed.nome).trim().replace(/\s+/g, ' ');
+    if (!nome) return erroDlg('Escreva o nome da pessoa.');
+    const dup = dados.pessoas.find((p) => p.id !== ed.id && sem(p.nome) === sem(nome));
+    if (dup) return erroDlg(`Já existe uma pessoa chamada "${dup.nome}".`);
+    const { novaFuncao, ...resto } = ed;
+    // o que ficou escrito em "Outra função" e não foi adicionado entra junto
+    const extra = txt(novaFuncao).trim().replace(/\s+/g, ' ');
+    const obj = { ...resto, nome, funcoes: ordenarFuncoes([...ed.funcoes, ...(extra ? [extra] : [])]) };
+    const i = dados.pessoas.findIndex((p) => p.id === ed.id);
+    if (i >= 0) {
+      const velho = dados.pessoas[i].nome;
+      dados.pessoas[i] = obj;
+      if (velho !== nome) renomearPessoa(velho, nome);
+    } else dados.pessoas.push(obj);
+    fecharDlg(); mudou(); render(); aviso('Pessoa salva.');
+  }
+  // a escala guarda o nome como texto: ao renomear alguém da lista, os cultos já montados acompanham
+  function renomearPessoa(velho, novo) {
+    const k = sem(velho);
+    dados.cultos.forEach((c) => c.escala.forEach((p) => { if (sem(p.nome) === k) p.nome = novo; }));
   }
 
   /* evento */
@@ -1056,6 +1264,12 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
       const extra = n ? `\n\nEle está no repertório de ${n} ${n === 1 ? 'culto' : 'cultos'}; lá ele continua só com o nome, sem links.` : '';
       if (!confirm(`Excluir o louvor "${l.nome}"?${extra}`)) return;
       dados.louvores = dados.louvores.filter((x) => x.id !== id); ok = true;
+    } else if (que === 'pessoa') {
+      const p = dados.pessoas.find((x) => x.id === id); if (!p) return;
+      const n = usosPessoa(p.nome);
+      const extra = n ? `\n\nO nome aparece na escala de ${n} ${n === 1 ? 'culto' : 'cultos'}; lá ele continua escrito, só sai da lista de pessoas.` : '';
+      if (!confirm(`Excluir "${p.nome}" da lista de pessoas?${extra}`)) return;
+      dados.pessoas = dados.pessoas.filter((x) => x.id !== id); ok = true;
     } else if (que === 'evento') {
       const e = dados.eventos.find((x) => x.id === id); if (!e) return;
       if (!confirm(`Excluir o evento "${e.titulo || 'sem título'}"?`)) return;
@@ -1117,6 +1331,26 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
       if (b) b.focus();
     },
     'filtro-l': (el) => { filtroC = el.dataset.fil; listaLouvores(); },
+    'nova-pessoa': () => dlgPessoa(null),
+    'editar-pessoa': (el) => { const p = dados.pessoas.find((x) => x.id === el.dataset.id); if (p) dlgPessoa(p); },
+    'excluir-pessoa': (el) => excluir('pessoa', el.dataset.id),
+    // marcar ou desmarcar uma função da pessoa (o botão muda na hora, sem redesenhar a tela)
+    'pes-fn': (el) => {
+      if (!ed || tipo !== 'pessoa') return;
+      const k = sem(el.dataset.fn), tem = ed.funcoes.some((x) => sem(x) === k);
+      ed.funcoes = tem ? ed.funcoes.filter((x) => sem(x) !== k) : [...ed.funcoes, el.dataset.fn];
+      el.setAttribute('aria-pressed', String(!tem));
+    },
+    'pes-add-fn': () => adicionarFuncao(false),
+    'pessoas-das-escalas': () => {
+      const novos = nomesDasEscalas().filter((x) => !dados.pessoas.some((p) => sem(p.nome) === sem(x.nome)));
+      if (!novos.length) { aviso('Não achei nomes nas escalas.'); return; }
+      const lista = novos.slice(0, 12).map((x) => x.nome).join(', ') + (novos.length > 12 ? ` e mais ${novos.length - 12}` : '');
+      if (!confirm(`Criar ${novos.length} ${novos.length === 1 ? 'pessoa' : 'pessoas'} com os nomes que já estão nas escalas?\n\n${lista}\n\nA função de cada uma vem da escala em que apareceu; dá para ajustar depois.`)) return;
+      novos.forEach((x) => dados.pessoas.push({ id: novoId(), nome: x.nome, funcoes: x.funcoes }));
+      mudou(); render(); aviso(`${novos.length} ${novos.length === 1 ? 'pessoa criada' : 'pessoas criadas'}.`);
+    },
+    'combo-escolher': (el) => comboEscolher(+el.dataset.k),
     'novo-evento': () => dlgEvento(null),
     'editar-evento': (el) => { const x = dados.eventos.find((y) => y.id === el.dataset.id); if (x) dlgEvento(x); },
     'excluir-evento': (el) => excluir('evento', el.dataset.id),
@@ -1141,8 +1375,8 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
     'testar-git': () => testarGit(),
     'esquecer-token': () => { cfg.token = ''; salvarCfg(); render(); aviso('Token apagado deste aparelho.'); },
     'apagar-tudo': () => {
-      if (!confirm('Apagar TODOS os louvores, cultos e eventos?\n\nO site só muda quando você tocar em Publicar. Antes disso, dá para voltar atrás em "Descartar alterações".')) return;
-      dados.louvores = []; dados.cultos = []; dados.eventos = [];
+      if (!confirm('Apagar TODOS os louvores, cultos, eventos e pessoas?\n\nO site só muda quando você tocar em Publicar. Antes disso, dá para voltar atrás em "Descartar alterações".')) return;
+      dados.louvores = []; dados.cultos = []; dados.eventos = []; dados.pessoas = [];
       mudou(); render(); aviso('Tudo apagado. Toque em Publicar para esvaziar o site.');
     },
     'descartar': async () => {
@@ -1155,7 +1389,188 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
     'importar': () => { const f = $('#arquivo'); f.value = ''; f.click(); }
   };
 
+  /* ---------- campo com busca: a lista filtra enquanto se digita ---------- */
+  function comboFechar() {
+    if (!cb) return;
+    cb.ul.hidden = true;
+    cb.ul.style.maxHeight = '';
+    cb.el.setAttribute('aria-expanded', 'false');
+    cb.el.removeAttribute('aria-activedescendant');
+    cb = null;
+  }
+  function comboAnuncia(msg) { const s = $('#cb-st'); if (s) s.textContent = msg; }
+  // marca a opção k (a que o Enter escolhe) e a mantém à vista dentro da lista
+  function comboAtivo(k) {
+    if (!cb) return;
+    cb.ativo = k;
+    $$('.combo-o', cb.ul).forEach((o) => o.setAttribute('aria-selected', String(+o.dataset.k === k)));
+    const o = k >= 0 ? $(`[data-k="${k}"]`, cb.ul) : null;
+    if (!o) { cb.el.removeAttribute('aria-activedescendant'); return; }
+    cb.el.setAttribute('aria-activedescendant', o.id);
+    const a = o.offsetTop, b = a + o.offsetHeight;
+    if (k === 0) cb.ul.scrollTop = 0;
+    else if (a < cb.ul.scrollTop) cb.ul.scrollTop = a;
+    else if (b > cb.ul.scrollTop + cb.ul.clientHeight) cb.ul.scrollTop = b - cb.ul.clientHeight;
+  }
+  // dá à lista o espaço que sobra até a borda de baixo da área visível (o teclado do celular encolhe essa área);
+  // ao abrir, se o campo está muito embaixo, rola o formulário um pouco para a lista caber
+  function comboAjusta(abrindo) {
+    if (!cb || cb.ul.hidden) return;
+    const corpo = $('.dlg-corpo', dlg), vv = window.visualViewport;
+    const limite = () => Math.min(corpo.getBoundingClientRect().bottom, vv ? vv.height + vv.offsetTop : window.innerHeight);
+    cb.ul.style.maxHeight = '';
+    let espaco = limite() - cb.ul.getBoundingClientRect().top - 12;
+    if (abrindo && espaco < 260) {
+      const folga = cb.el.getBoundingClientRect().top - corpo.getBoundingClientRect().top - 8;   // até onde dá para subir sem esconder o campo
+      corpo.scrollTop += Math.max(0, Math.min(260 - espaco, folga));
+      espaco = limite() - cb.ul.getBoundingClientRect().top - 12;
+    }
+    cb.ul.style.maxHeight = Math.max(150, Math.min(340, espaco)) + 'px';
+  }
+
+  // louvores que combinam com o que foi digitado (nome ou artista), sem os que já estão no repertório
+  function dadosMusica(entrada) {
+    const q = sem(entrada), ps = pedacos(q);
+    const usados = new Set(ed.musicas.map((m) => sem(nomeMus(m))));
+    const todos = [...dados.louvores].sort(porNome);
+    const livres = todos.filter((l) => !usados.has(sem(l.nome)));
+    const textoL = (l) => l.nome + ' ' + l.artista;
+    const achados = ps.length
+      ? livres.filter((l) => contem(textoL(l), ps))
+        .map((l) => ({ l, n: contem(l.nome, ps) ? nota(l.nome, q) : 3 }))
+        .sort((a, b) => a.n - b.n || porNome(a.l, b.l)).map((x) => x.l)
+      : livres;
+    let vazio = '';
+    if (!achados.length) {
+      vazio = !todos.length ? 'Cadastre os louvores na aba Louvores.'
+        : !livres.length ? 'Todos os louvores já estão no repertório.'
+          : todos.some((l) => usados.has(sem(l.nome)) && contem(textoL(l), ps)) ? 'Esse louvor já está no repertório.'
+            : 'Nenhum louvor encontrado.';
+    }
+    return {
+      linhas: achados.map((l, k) => ({ k })),
+      itens: achados.map((l) => ({ rot: l.nome, det: [l.artista, nomeCat(l.categoria), l.tom ? 'Tom ' + l.tom : ''].filter(Boolean).join(' · '), nome: l.nome })),
+      vazio
+    };
+  }
+
+  // pessoas para a linha da escala: com a função preenchida, quem faz essa função vem primeiro;
+  // sem função, cada opção é "pessoa + função" e escolher uma preenche as duas
+  function dadosPessoa(el, navegar) {
+    const i = +el.dataset.i, linha = ed.escala[i] || { funcao: '', nome: '' };
+    const gente = [...dados.pessoas].sort(porNome);
+    const F = sem(linha.funcao);
+    // com o nome já escolhido e o campo só tocado, mostra todo mundo (para dar para trocar sem apagar)
+    const escolhida = navegar && gente.some((p) => sem(p.nome) === sem(el.value));
+    const q = escolhida ? '' : sem(el.value), ps = pedacos(q);
+    const ordem = (a, b) => a.n - b.n || porNome(a.p, b.p) || ordemFn(a.f) - ordemFn(b.f);
+    const itens = [], linhas = [];
+    const add = (p, det, funcao) => { linhas.push({ k: itens.length }); itens.push({ rot: p.nome, det, nome: p.nome, funcao }); };
+    if (F) {
+      const tem = (p) => p.funcoes.some((f) => sem(f) === F);
+      const filtra = (lista) => lista.filter((p) => contem(p.nome, ps))
+        .map((p) => ({ p, n: ps.length ? nota(p.nome, q) : 0 })).sort(ordem).map((x) => x.p);
+      const a = filtra(gente.filter(tem)), b = filtra(gente.filter((p) => !tem(p)));
+      if (a.length) linhas.push({ gr: 'Nesta função' });
+      a.forEach((p) => add(p, p.funcoes.join(', '), ''));
+      if (b.length) linhas.push({ gr: 'Outras pessoas' });
+      b.forEach((p) => add(p, p.funcoes.join(', '), ''));
+    } else {
+      const pares = [];
+      gente.forEach((p) => (p.funcoes.length ? p.funcoes : ['']).forEach((f) => pares.push({ p, f })));
+      pares.filter((x) => contem(x.p.nome + ' ' + x.f, ps))
+        .map((x) => ({ ...x, n: ps.length ? (contem(x.p.nome, ps) ? nota(x.p.nome, q) : 3) : 0 }))
+        .sort(ordem)
+        .forEach((x) => add(x.p, x.f, x.f));
+    }
+    return { linhas, itens, vazio: '' };
+  }
+
+  function comboDesenha(abrindo, navegar) {
+    const { el, ul } = cb;
+    const musica = el.dataset.combo === 'musica';
+    const d = musica ? dadosMusica(el.value) : dadosPessoa(el, navegar);
+    cb.itens = d.itens;
+    let html = '';
+    d.linhas.forEach((ln) => {
+      if (ln.gr) { html += `<li class="combo-gr" role="presentation">${esc(ln.gr)}</li>`; return; }
+      const it = d.itens[ln.k];
+      html += `<li class="combo-o" role="option" id="cbo${ln.k}" data-act="combo-escolher" data-k="${ln.k}" aria-selected="false"><span class="combo-n">${esc(it.rot)}</span>${it.det ? `<span class="combo-d">${esc(it.det)}</span>` : ''}</li>`;
+    });
+    if (!d.itens.length && d.vazio) html = `<li class="combo-vazio" role="presentation">${esc(d.vazio)}</li>`;
+    ul.innerHTML = html;
+    ul.scrollTop = 0;
+    const aberta = !!html;
+    ul.hidden = !aberta;
+    el.setAttribute('aria-expanded', String(aberta));
+    // nos louvores, o Enter já escolhe a primeira opção quando algo foi digitado
+    comboAtivo(musica && pedacos(el.value).length && d.itens.length ? 0 : -1);
+    if (aberta) comboAjusta(abrindo);
+    const n = d.itens.length, un = musica ? ['louvor', 'louvores'] : ['pessoa', 'pessoas'];
+    comboAnuncia(!aberta ? '' : n ? `${n} ${n === 1 ? un[0] : un[1]}` : d.vazio);
+  }
+
+  function comboAbrir(el, viaClique) {
+    if (!ed || el.disabled) return;
+    const ul = document.getElementById(el.getAttribute('aria-controls'));
+    if (!ul) return;
+    const abrindo = !cb || cb.el !== el || cb.ul.hidden;
+    if (cb && cb.el !== el) comboFechar();
+    cb = { el, ul, itens: [], ativo: -1 };
+    comboDesenha(abrindo, viaClique && abrindo);
+  }
+
+  function comboEscolher(k) {
+    const it = cb && cb.itens[k];
+    if (!it) return;
+    const el = cb.el, musica = el.dataset.combo === 'musica';
+    comboFechar();
+    if (musica) {
+      ed.musicas.push(it.nome);
+      ultimoAdd = it.nome;
+      comboAnuncia('Adicionado ao repertório: ' + it.nome);
+      redesenhar('#add-mus');
+      return;
+    }
+    const i = +el.dataset.i, linha = ed.escala[i];
+    if (!linha) return;
+    linha.nome = it.nome;
+    el.value = it.nome;
+    if (it.funcao && !linha.funcao.trim()) {
+      linha.funcao = it.funcao;
+      const f = $(`[data-e="${i}.funcao"]`, dlg);
+      if (f) f.value = it.funcao;
+    }
+    comboAnuncia(it.nome + ' escolhido');
+    el.focus();
+  }
+
+  // teclado: setas percorrem a lista, Enter escolhe a opção marcada, Esc fecha só a lista; devolve true se tratou a tecla
+  function comboTecla(e, el) {
+    if (e.isComposing || !ed) return false;
+    const aberta = !!cb && cb.el === el && !cb.ul.hidden;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!aberta) {
+        if (e.key === 'ArrowUp') return false;
+        comboAbrir(el, true);
+        if (!cb || cb.ul.hidden || !cb.itens.length) return false;
+        e.preventDefault();
+        if (cb.ativo < 0) comboAtivo(0);
+        return true;
+      }
+      e.preventDefault();
+      const n = cb.itens.length;
+      if (n) comboAtivo(e.key === 'ArrowDown' ? (cb.ativo + 1) % n : cb.ativo < 0 ? n - 1 : (cb.ativo - 1 + n) % n);
+      return true;
+    }
+    if (e.key === 'Escape' && aberta) { e.preventDefault(); e.stopPropagation(); comboFechar(); return true; }
+    if (e.key === 'Enter' && aberta && cb.ativo >= 0) { e.preventDefault(); comboEscolher(cb.ativo); return true; }
+    return false;
+  }
+
   document.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-combo]');
+    if (c) { comboAbrir(c, true); return; }
     const el = e.target.closest('[data-act]');
     if (!el || !ACOES[el.dataset.act]) return;
     ACOES[el.dataset.act](el);
@@ -1164,29 +1579,49 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   document.addEventListener('input', (e) => {
     const el = e.target;
     if (el.id === 'busca-l') { filtroL = el.value; listaLouvores(); return; }
+    if (el.id === 'busca-p') { filtroP = el.value; listaPessoas(); return; }
     if (el.dataset.s) { dados.site[el.dataset.s] = el.value; $('#subtitulo').textContent = dados.site.nome || 'Ministério de Louvor'; mudou(); return; }
     if (el.dataset.c) { cfgForm[el.dataset.c] = el.value; return; }
     if (!ed) return;
     if (el.dataset.f) ed[el.dataset.f] = el.value;
     else if (el.dataset.e) { const [i, k] = el.dataset.e.split('.'); if (ed.escala[+i]) ed.escala[+i][k] = el.value; }
     else if (el.dataset.t) setTomDia(+el.dataset.t, el.value);
+    if (el.dataset.combo) comboAbrir(el, false);
   });
 
   document.addEventListener('change', (e) => {
     const el = e.target;
-    if (el.id === 'add-mus' && ed && el.value) { ed.musicas.push(el.value); redesenhar(); }
     if (el.id === 'arquivo') { const f = el.files && el.files[0]; el.value = ''; importar(f); }
   });
 
-  // Enter não envia o formulário sem querer (no celular o teclado fecha)
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && e.target.matches && e.target.matches('dialog input')) { e.preventDefault(); e.target.blur(); }
+    const t = e.target;
+    if (!t || !t.matches) return;
+    if (t.matches('[role=combobox]') && comboTecla(e, t)) return;
+    // Enter em "Outra função" adiciona a função (o teclado do celular continua aberto)
+    if (e.key === 'Enter' && t.dataset.f === 'novaFuncao') { e.preventDefault(); adicionarFuncao(true); return; }
+    // nos outros campos, Enter não envia o formulário sem querer (no celular o teclado fecha)
+    if (e.key === 'Enter' && t.matches('dialog input')) { e.preventDefault(); t.blur(); }
   });
+
+  // tocar numa opção não pode tirar o foco do campo (senão o teclado do celular fecha antes do toque valer)
+  document.addEventListener('mousedown', (e) => { if (e.target.closest && e.target.closest('.combo-l')) e.preventDefault(); });
+  document.addEventListener('pointerdown', (e) => { if (cb && !cb.el.contains(e.target) && !cb.ul.contains(e.target)) comboFechar(); });
+  document.addEventListener('focusout', (e) => {
+    const atual = cb;
+    if (!atual || e.target !== atual.el) return;
+    setTimeout(() => { if (cb === atual && document.activeElement !== atual.el) comboFechar(); }, 160);
+  });
+  // o teclado do celular abrindo ou fechando muda a área visível: a lista (e o campo) precisam continuar à vista
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => comboAjusta(true));
+    window.visualViewport.addEventListener('scroll', () => comboAjusta(false));
+  }
 
   dlg.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!ed) return;
-    if (tipo === 'louvor') salvarLouvor(); else if (tipo === 'culto') salvarCulto(); else if (tipo === 'evento') salvarEvento();
+    if (tipo === 'louvor') salvarLouvor(); else if (tipo === 'culto') salvarCulto(); else if (tipo === 'pessoa') salvarPessoa(); else if (tipo === 'evento') salvarEvento();
   });
   let apertouNoFundo = false;   // só fecha se o toque começou e terminou fora do formulário
   dlg.addEventListener('pointerdown', (e) => { apertouNoFundo = e.target === dlg; });
@@ -1194,7 +1629,7 @@ dialog::backdrop{background:rgba(2,6,23,.65)}
   dlg.addEventListener('cancel', (e) => {
     if (ed && JSON.stringify(ed) !== edInicial && !confirm('Descartar as alterações deste formulário?')) e.preventDefault();
   });
-  dlg.addEventListener('close', () => { ed = null; tipo = ''; });
+  dlg.addEventListener('close', () => { comboFechar(); ed = null; tipo = ''; });
 
   $('#publicar').addEventListener('click', publicar);
   $('#tema').addEventListener('click', () => aplicarTema(raiz.dataset.tema === 'claro' ? 'escuro' : 'claro', true));

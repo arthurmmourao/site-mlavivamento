@@ -309,13 +309,31 @@ a{color:inherit}
     x.titulo ? `<span>${esc(x.titulo)}</span>` : ''
   ];
 
+  // várias pessoas na mesma função (dois backings, por exemplo) viram uma linha só: "Ana e Bruno"
+  const juntarNomes = (n) => (n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1] : n[0] || '');
+  const agruparEscala = (lista) => {
+    const linhas = [], onde = new Map();
+    lista.forEach((p) => {
+      const f = String(p.funcao ?? '').trim(), n = String(p.nome ?? '').trim();
+      const k = f && n ? sem(f) : '';           // linha sem função ou sem nome fica como está
+      if (k && onde.has(k)) {
+        const g = linhas[onde.get(k)];
+        if (!g.nomes.some((x) => sem(x) === sem(n))) g.nomes.push(n);
+        return;
+      }
+      if (k) onde.set(k, linhas.length);
+      linhas.push({ funcao: f, nomes: [n] });
+    });
+    return linhas;
+  };
+
   // aba Escalas: as pessoas por função e, se houver, a música da oferta com a etiqueta "Oferta" ao lado do nome
   const corpoEscala = (x) => {
     const pessoas = Array.isArray(x.escala) ? x.escala : [];
     const ofertas = ofertasDe(x);
     const avisoVazio = '<p class="nota">A escala deste dia ainda não foi definida.</p>';
     if (!pessoas.length && !ofertas.length) return avisoVazio;
-    const linhas = pessoas.map((p) => `<div><dt>${esc(p.funcao)}</dt><dd>${esc(p.nome)}</dd></div>`)
+    const linhas = agruparEscala(pessoas).map((g) => `<div><dt>${esc(g.funcao)}</dt><dd>${esc(juntarNomes(g.nomes))}</dd></div>`)
       .concat(ofertas.map((m) => `<div class="of"><dt>Música</dt><dd>${esc(m.nome)} <span class="cat oferta">Oferta</span></dd></div>`));
     return `${pessoas.length ? '' : avisoVazio}<dl class="escala">${linhas.join('')}</dl>`;
   };
