@@ -1155,6 +1155,14 @@
         {
           "funcao": "Bateria",
           "nome": "Carlos"
+        },
+        {
+          "funcao": "Som",
+          "nome": "Guilherme"
+        },
+        {
+          "funcao": "Projeção",
+          "nome": "Thainá"
         }
       ],
       "musicas": [
@@ -1177,7 +1185,7 @@
     }
   ],
   "eventos": [],
-  "atualizadoEm": "2026-12-29T20:20:49.744Z",
+  "atualizadoEm": "2026-12-29T20:23:19.039Z",
   "pessoas": [
     {
       "id": "e1v4wjl",
@@ -1248,6 +1256,20 @@
       "funcoes": [
         "Bateria",
         "Som"
+      ]
+    },
+    {
+      "id": "6dm29xl",
+      "nome": "Thainá",
+      "funcoes": [
+        "Projeção"
+      ]
+    },
+    {
+      "id": "aqx33u6",
+      "nome": "Lívia",
+      "funcoes": [
+        "Voz"
       ]
     }
   ]
