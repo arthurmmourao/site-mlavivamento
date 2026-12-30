@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="escuro">
+<html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#F8FAFC">
 <meta name="description" content="Escalas, repertório, louvores com link de vídeo e cifra, e eventos do Ministério de Louvor.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ministério de Louvor">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Avivamento">
 
 <script>
-try { var t = localStorage.getItem('louvor-tema'); if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t; } catch (e) {}
+try { var t = localStorage.getItem('louvor-tema'); if (t === 'claro' || t === 'escuro') { document.documentElement.dataset.tema = t; document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'claro' ? '#F8FAFC' : '#0F172A'); } } catch (e) {}
 </script>
 <style>
 :root{
@@ -482,7 +482,7 @@ a{color:inherit}
     if (salvar) { try { localStorage.setItem('louvor-tema', t); } catch (e) {} }
   }
   btnTema.addEventListener('click', () => aplicarTema(raiz.dataset.tema === 'claro' ? 'escuro' : 'claro', true));
-  aplicarTema(raiz.dataset.tema === 'claro' ? 'claro' : 'escuro');
+  aplicarTema(raiz.dataset.tema === 'escuro' ? 'escuro' : 'claro');
 
   /* ---------- início ---------- */
   $$('.menu button').forEach((b) => {
