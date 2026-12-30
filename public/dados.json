@@ -1127,6 +1127,15 @@
       "tom": "",
       "video": "https://youtu.be/meiqsELWxNs?is=ClfdIYLEm4zm8eZi",
       "cifra": "https://www.cifraclub.com.br/davi-sacer/deus-de-promessas/?instrument=keyboard"
+    },
+    {
+      "id": "5gtfe52",
+      "nome": "Grande Coisas",
+      "artista": "Fernandinho",
+      "tom": "",
+      "video": "https://youtu.be/WQQ25JzM_RA?si=qIq_jbtTpLIVNqC6",
+      "cifra": "https://www.cifraclub.com.br/fernandinho/grandes-coisas/",
+      "categoria": "adoracao"
     }
   ],
   "cultos": [
@@ -1183,7 +1192,8 @@
         {
           "nome": "Deus de Promessas",
           "oferta": true
-        }
+        },
+        "Grande Coisas"
       ]
     },
     {
@@ -1196,7 +1206,7 @@
     }
   ],
   "eventos": [],
-  "atualizadoEm": "2026-12-29T23:49:15.933Z",
+  "atualizadoEm": "2026-12-30T15:47:23.047Z",
   "pessoas": [
     {
       "id": "e1v4wjl",
