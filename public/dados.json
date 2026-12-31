@@ -1195,18 +1195,10 @@
         },
         "Grande Coisas"
       ]
-    },
-    {
-      "id": "cpb45x5",
-      "data": "2027-01-03",
-      "hora": "17:00",
-      "titulo": "Culto de Domingo",
-      "escala": [],
-      "musicas": []
     }
   ],
   "eventos": [],
-  "atualizadoEm": "2026-12-30T15:47:23.047Z",
+  "atualizadoEm": "2026-12-31T17:53:51.279Z",
   "pessoas": [
     {
       "id": "e1v4wjl",
@@ -1291,6 +1283,13 @@
       "nome": "Lívia",
       "funcoes": [
         "Voz"
+      ]
+    },
+    {
+      "id": "enw79js",
+      "nome": "Ágata",
+      "funcoes": [
+        "Projeção"
       ]
     }
   ]
