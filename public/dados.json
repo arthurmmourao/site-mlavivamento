@@ -1126,7 +1126,8 @@
       "artista": "Davi Sacer",
       "tom": "",
       "video": "https://youtu.be/meiqsELWxNs?is=ClfdIYLEm4zm8eZi",
-      "cifra": "https://www.cifraclub.com.br/davi-sacer/deus-de-promessas/?instrument=keyboard"
+      "cifra": "https://www.cifraclub.com.br/davi-sacer/deus-de-promessas/?instrument=keyboard",
+      "categoria": "adoracao"
     },
     {
       "id": "5gtfe52",
@@ -1198,7 +1199,7 @@
     }
   ],
   "eventos": [],
-  "atualizadoEm": "2026-12-31T18:16:23.693Z",
+  "atualizadoEm": "2026-12-31T18:16:35.465Z",
   "pessoas": [
     {
       "id": "e1v4wjl",
