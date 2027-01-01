@@ -1196,10 +1196,59 @@
         },
         "Grande Coisas"
       ]
+    },
+    {
+      "id": "67z04ku",
+      "data": "2027-01-03",
+      "hora": "16:30",
+      "titulo": "Culto de Domingo",
+      "escala": [
+        {
+          "funcao": "Teclado",
+          "nome": "Davi"
+        },
+        {
+          "funcao": "Guitarra",
+          "nome": "Felipe"
+        },
+        {
+          "funcao": "Baixo",
+          "nome": "Breno"
+        },
+        {
+          "funcao": "Bateria",
+          "nome": "Guilherme"
+        },
+        {
+          "funcao": "Som",
+          "nome": "Nataly"
+        },
+        {
+          "funcao": "Projeção",
+          "nome": "Ágata"
+        },
+        {
+          "funcao": "Voz",
+          "nome": "Lívia"
+        },
+        {
+          "funcao": "Voz",
+          "nome": "Mourão"
+        }
+      ],
+      "musicas": [
+        "Vou Te Alegrar",
+        "Grande É O Senhor",
+        "Atos 2",
+        {
+          "nome": "Ah, Jesus",
+          "oferta": true
+        }
+      ]
     }
   ],
   "eventos": [],
-  "atualizadoEm": "2026-12-31T21:18:04.220Z",
+  "atualizadoEm": "2027-01-01T14:35:04.338Z",
   "pessoas": [
     {
       "id": "e1v4wjl",
@@ -1291,6 +1340,14 @@
       "nome": "Ágata",
       "funcoes": [
         "Projeção"
+      ]
+    },
+    {
+      "id": "oe0qth9",
+      "nome": "Davi",
+      "funcoes": [
+        "Teclado",
+        "Guitarra"
       ]
     }
   ]
